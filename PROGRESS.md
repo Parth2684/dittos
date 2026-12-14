@@ -9,6 +9,10 @@
 - Fixed the introduction principles so their existing card divider and hover styles apply.
 - Added retrieval-augmented generation (RAG) to AI service capabilities and the AI technology grouping.
 - Expanded the technology groups with GCP, SQLite, pgvector, Valkey, Weaviate, GPUI, Axum, and Express.
+- Corrected the top-right and bottom-right SVG frame corners, and added a staggered corner-draw animation with pulsing connection ports. All motion remains disabled by the existing reduced-motion rule.
+- Replaced the grouped cursor overlay with 24 individual cursors, one inside each principle, service card, technology group, approach card, process step, and CTA panel. Each cursor moves through its own block as the text is revealed in stepped, typewriter-like motion on scroll.
+- The cursors and text remain visible without animation for users who prefer reduced motion; scroll-driven effects require browser support.
+- Increased the hero-strip item labels and number size for better legibility.
 
 ## Before publishing
 

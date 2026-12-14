@@ -91,9 +91,9 @@
             <rect x="8" y="8" width="624" height="524" fill="url(#diag-grid)" opacity="0.55"></rect>
             <rect x="8.5" y="8.5" width="623" height="523" fill="none" stroke="#292C33"></rect>
             <path class="corner" d="M24 44 V24 H44"></path>
-            <path class="corner" d="M616 24 H596 V44"></path>
+            <path class="corner corner-tr" d="M616 44 V24 H596"></path>
             <path class="corner" d="M24 496 V516 H44"></path>
-            <path class="corner" d="M616 516 H596 V496"></path>
+            <path class="corner corner-br" d="M616 496 V516 H596"></path>
             <text class="k" x="28" y="44">FIG. 01  /  BUILD PLANE</text>
             <circle class="live-dot" cx="548" cy="39" r="3.5"></circle>
             <text class="k hot" x="560" y="44">LIVE</text>
@@ -172,17 +172,20 @@
         <h2 id="about-heading">Engineering technology that moves ideas forward.</h2>
         <p class="lede about-lede">At Dittos, we believe great ideas deserve great execution. We work alongside businesses and founders to transform complex challenges into dependable digital solutions.</p>
         <ol class="principles">
-        <li class="principle">
+        <li class="principle build-unit">
+            <span class="unit-cursor tone-lime" data-label="01" aria-hidden="true"></span>
             <span class="principle-num">01</span>
             <h3>Think beyond the code.</h3>
             <p>We understand the problem before choosing the technology.</p>
           </li>
-        <li class="principle">
+        <li class="principle build-unit">
+            <span class="unit-cursor tone-blue" data-label="02" aria-hidden="true"></span>
             <span class="principle-num">02</span>
             <h3>Engineer with purpose.</h3>
             <p>Every technical decision should serve a real business objective.</p>
           </li>
-        <li class="principle">
+        <li class="principle build-unit">
+            <span class="unit-cursor tone-peach" data-label="03" aria-hidden="true"></span>
             <span class="principle-num">03</span>
             <h3>Build for what comes next.</h3>
             <p>We create systems that can evolve alongside your business.</p>
@@ -200,7 +203,8 @@
         </header>
 
         <div class="services">
-          <article class="service" id="web">
+          <article class="service build-unit" id="web">
+            <span class="unit-cursor tone-lime" data-label="04" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -226,7 +230,8 @@
             </ul>
           </article>
 
-          <article class="service" id="desktop">
+          <article class="service build-unit" id="desktop">
+            <span class="unit-cursor tone-blue" data-label="05" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -247,7 +252,8 @@
             </ul>
           </article>
 
-          <article class="service" id="cloud">
+          <article class="service build-unit" id="cloud">
+            <span class="unit-cursor tone-peach" data-label="06" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -269,7 +275,8 @@
             </ul>
           </article>
 
-          <article class="service" id="ai">
+          <article class="service build-unit" id="ai">
+            <span class="unit-cursor tone-white" data-label="07" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -293,7 +300,8 @@
             </ul>
           </article>
 
-          <article class="service" id="consulting">
+          <article class="service build-unit" id="consulting">
+            <span class="unit-cursor tone-lime" data-label="08" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -324,7 +332,8 @@
         <p class="lede stack-lede">Tools follow the work. We choose languages, frameworks and infrastructure for performance, maintainability and what your team needs to own after launch — not to force one stack onto every project.</p>
 
         <div class="stack-grid">
-          <div class="stack-group">
+          <div class="stack-group build-unit">
+            <span class="unit-cursor tone-blue" data-label="09" aria-hidden="true"></span>
             <h3>Languages</h3>
             <ul>
               <li>Rust</li>
@@ -332,7 +341,8 @@
               <li>TypeScript</li>
             </ul>
           </div>
-          <div class="stack-group">
+          <div class="stack-group build-unit">
+            <span class="unit-cursor tone-peach" data-label="10" aria-hidden="true"></span>
             <h3>Web</h3>
             <ul>
               <li>React</li>
@@ -342,14 +352,16 @@
               <li>Express</li>
             </ul>
           </div>
-          <div class="stack-group">
+          <div class="stack-group build-unit">
+            <span class="unit-cursor tone-white" data-label="11" aria-hidden="true"></span>
             <h3>Desktop</h3>
             <ul>
               <li>Tauri</li>
               <li>GPUI</li>
             </ul>
           </div>
-          <div class="stack-group">
+          <div class="stack-group build-unit">
+            <span class="unit-cursor tone-lime" data-label="12" aria-hidden="true"></span>
             <h3>Infrastructure</h3>
             <ul>
               <li>AWS</li>
@@ -358,7 +370,8 @@
               <li>Kubernetes</li>
             </ul>
           </div>
-          <div class="stack-group">
+          <div class="stack-group build-unit">
+            <span class="unit-cursor tone-blue" data-label="13" aria-hidden="true"></span>
             <h3>Databases</h3>
             <ul>
               <li>PostgreSQL</li>
@@ -370,7 +383,8 @@
               <li>Weaviate</li>
             </ul>
           </div>
-          <div class="stack-group">
+          <div class="stack-group build-unit">
+            <span class="unit-cursor tone-peach" data-label="14" aria-hidden="true"></span>
             <h3>AI</h3>
             <ul>
               <li>Retrieval-augmented generation (RAG)</li>
@@ -388,22 +402,26 @@
         <p class="eyebrow"><span>04</span> Approach</p>
         <h2 id="why-heading">More than development. A genuine engineering partner.</h2>
         <div class="why-grid">
-          <article class="why-item">
+          <article class="why-item build-unit">
+            <span class="unit-cursor tone-white" data-label="15" aria-hidden="true"></span>
             <span class="why-num">01</span>
             <h3>Engineering-first mindset.</h3>
             <p>We focus on building dependable solutions, not simply delivering code.</p>
           </article>
-          <article class="why-item">
+          <article class="why-item build-unit">
+            <span class="unit-cursor tone-lime" data-label="16" aria-hidden="true"></span>
             <span class="why-num">02</span>
             <h3>End-to-end execution.</h3>
             <p>From architecture and development to deployment and ongoing support.</p>
           </article>
-          <article class="why-item">
+          <article class="why-item build-unit">
+            <span class="unit-cursor tone-blue" data-label="17" aria-hidden="true"></span>
             <span class="why-num">03</span>
             <h3>Practical technology choices.</h3>
             <p>We select tools based on performance, maintainability and business requirements.</p>
           </article>
-          <article class="why-item">
+          <article class="why-item build-unit">
+            <span class="unit-cursor tone-peach" data-label="18" aria-hidden="true"></span>
             <span class="why-num">04</span>
             <h3>Built for collaboration.</h3>
             <p>We work closely with clients, communicate clearly and maintain transparency throughout the development process.</p>
@@ -417,35 +435,40 @@
         <p class="eyebrow"><span>05</span> Process</p>
         <h2 id="process-heading">From idea to execution.</h2>
         <ol class="timeline">
-          <li>
+          <li class="build-unit">
+            <span class="unit-cursor tone-white" data-label="19" aria-hidden="true"></span>
             <div class="step-index">01</div>
             <div class="step-body">
               <h3>Discover</h3>
               <p>Understand your goals, requirements, users and challenges.</p>
             </div>
           </li>
-          <li>
+          <li class="build-unit">
+            <span class="unit-cursor tone-lime" data-label="20" aria-hidden="true"></span>
             <div class="step-index">02</div>
             <div class="step-body">
               <h3>Define</h3>
               <p>Establish scope, architecture, technical direction and milestones.</p>
             </div>
           </li>
-          <li>
+          <li class="build-unit">
+            <span class="unit-cursor tone-blue" data-label="21" aria-hidden="true"></span>
             <div class="step-index">03</div>
             <div class="step-body">
               <h3>Engineer</h3>
               <p>Design, develop, test and refine the solution.</p>
             </div>
           </li>
-          <li>
+          <li class="build-unit">
+            <span class="unit-cursor tone-peach" data-label="22" aria-hidden="true"></span>
             <div class="step-index">04</div>
             <div class="step-body">
               <h3>Deploy</h3>
               <p>Launch the product with production-ready infrastructure.</p>
             </div>
           </li>
-          <li>
+          <li class="build-unit">
+            <span class="unit-cursor tone-white" data-label="23" aria-hidden="true"></span>
             <div class="step-index">05</div>
             <div class="step-body">
               <h3>Evolve</h3>
@@ -458,7 +481,8 @@
 
     <section class="section invite" id="start" aria-labelledby="invite-heading">
       <div class="wrap">
-        <div class="invite-panel">
+        <div class="invite-panel build-unit">
+          <span class="unit-cursor tone-lime" data-label="24" aria-hidden="true"></span>
           <span class="bracket bracket-tl" aria-hidden="true"></span>
           <span class="bracket bracket-tr" aria-hidden="true"></span>
           <span class="bracket bracket-bl" aria-hidden="true"></span>
