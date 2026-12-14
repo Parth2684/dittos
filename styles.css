@@ -549,7 +549,7 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
     pointer-events: none;
     animation: write-cursor 1s steps(18, end) both;
     animation-timeline: --unit-build;
-    animation-range: entry 0% cover 70%;
+    animation-range: entry 0% cover 100%;
   }
 
   .unit-cursor::before {
@@ -576,16 +576,38 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
     line-height: 1.1;
   }
 
-  .build-unit > :not(.unit-cursor) {
+  .build-unit > :not(.unit-cursor):not(.bracket) {
     animation: write-text 1s steps(28, end) both;
     animation-timeline: --unit-build;
-    animation-range: entry 0% cover 70%;
+    animation-range: entry 0% cover 45%;
   }
 
-  .build-unit > :nth-child(3) { animation-range: entry 12% cover 64%; }
-  .build-unit > :nth-child(4) { animation-range: entry 24% cover 76%; }
-  .build-unit > :nth-child(5) { animation-range: entry 36% cover 88%; }
-  .build-unit > :nth-child(n + 6) { animation-range: entry 48% cover 100%; }
+  .build-unit > ul {
+    animation: none;
+  }
+
+  .build-unit > ul > li {
+    animation: write-text 1s steps(18, end) both;
+    animation-timeline: --unit-build;
+    animation-range: entry 20% cover 42%;
+  }
+
+  .build-unit > ul > li:nth-child(2) { animation-range: entry 30% cover 52%; }
+  .build-unit > ul > li:nth-child(3) { animation-range: entry 40% cover 62%; }
+  .build-unit > ul > li:nth-child(4) { animation-range: entry 50% cover 72%; }
+  .build-unit > ul > li:nth-child(5) { animation-range: entry 60% cover 82%; }
+  .build-unit > ul > li:nth-child(6) { animation-range: entry 70% cover 92%; }
+  .build-unit > ul > li:nth-child(7) { animation-range: entry 78% cover 100%; }
+
+  .build-unit > :nth-child(2):not(.unit-cursor) { animation-range: entry 0% cover 25%; }
+  .build-unit > :nth-child(3) { animation-range: entry 25% cover 50%; }
+  .build-unit > :nth-child(4) { animation-range: entry 50% cover 75%; }
+  .build-unit > :nth-child(5) { animation-range: entry 75% cover 95%; }
+  .invite-panel.build-unit > :nth-child(n + 6) { animation-range: entry 0% cover 100%; }
+  .invite-panel.build-unit > .eyebrow { animation-range: entry 0% cover 25%; }
+  .invite-panel.build-unit > h2 { animation-range: entry 25% cover 50%; }
+  .invite-panel.build-unit > .lede { animation-range: entry 50% cover 75%; }
+  .invite-panel.build-unit > .btn { animation-range: entry 75% cover 100%; }
 }
 
 @keyframes write-text {
@@ -595,11 +617,15 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
 
 @keyframes write-cursor {
   0% { left: 0; top: 0.9rem; opacity: 1; }
-  34% { left: 84%; top: 0.9rem; opacity: 1; }
-  39% { left: 0; top: 48%; }
-  70% { left: 82%; top: 48%; }
-  75% { left: 0; top: 78%; }
-  96% { left: 88%; top: 78%; opacity: 1; }
+  16% { left: 84%; top: 0.9rem; }
+  20% { left: 0; top: 24%; }
+  36% { left: 84%; top: 24%; }
+  40% { left: 0; top: 42%; }
+  56% { left: 84%; top: 42%; }
+  60% { left: 0; top: 60%; }
+  76% { left: 84%; top: 60%; }
+  80% { left: 0; top: 78%; }
+  96% { left: 84%; top: 78%; opacity: 1; }
   100% { left: 96%; top: 78%; opacity: 0; }
 }
 
