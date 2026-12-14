@@ -273,8 +273,8 @@ address {
 }
 
 .brand-mark::after {
-  top: 5px;
-  left: 5px;
+  top: 6px;
+  left: 6px;
   background: var(--lime);
 }
 
@@ -315,6 +315,7 @@ address {
 }
 
 .primary-nav a:not(.btn) {
+  padding-block: 0.2rem;
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 500;
@@ -638,8 +639,9 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
   fill: none;
   stroke: var(--lime);
   stroke-width: 1.5;
-  stroke-dasharray: 40;
-  stroke-dashoffset: 40;
+  stroke-linecap: square;
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
   animation: draw-corner 0.8s var(--ease) forwards;
 }
 
@@ -707,6 +709,10 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
 .strip-grid div + div {
   padding-left: 1.25rem;
   border-left: 1px solid var(--line);
+}
+
+.strip-grid div:last-child {
+  padding-right: 0;
 }
 
 .strip-grid span {
@@ -1055,9 +1061,9 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
 .timeline::before {
   content: "";
   position: absolute;
-  top: 1.05rem;
-  left: 1.05rem;
-  right: 1.05rem;
+  top: calc(1.075rem - 0.5px);
+  left: 1.075rem;
+  right: calc(20% - 2.075rem);
   height: 1px;
   background: var(--line);
 }
@@ -1430,12 +1436,7 @@ select:user-invalid {
   }
 
   .timeline::before {
-    top: 0;
-    bottom: 0;
-    left: 1.05rem;
-    right: auto;
-    width: 1px;
-    height: auto;
+    display: none;
   }
 
   .timeline li {
@@ -1443,6 +1444,20 @@ select:user-invalid {
     grid-template-columns: 2.15rem 1fr;
     column-gap: 1rem;
     padding-bottom: 1.6rem;
+  }
+
+  .timeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 1.075rem;
+    bottom: -1.075rem;
+    left: calc(1.075rem - 0.5px);
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline li:last-child {
+    padding-bottom: 0;
   }
 
   .step-index {
@@ -1537,6 +1552,7 @@ select:user-invalid {
 
   .strip-grid div:nth-child(even) {
     padding-left: 0.9rem;
+    padding-right: 0;
     border-left: 1px solid var(--line);
   }
 
