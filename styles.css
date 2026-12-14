@@ -531,102 +531,51 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
 .tone-peach { --cursor-color: #f0ad8b; translate: -5px 5px; }
 .tone-white { --cursor-color: #e3e5eb; translate: 5px 5px; }
 
-@supports (animation-timeline: view()) {
-  .build-unit {
-    position: relative;
-    view-timeline-name: --unit-build;
-    view-timeline-axis: block;
-  }
-
-  .unit-cursor {
-    position: absolute;
-    z-index: 5;
-    top: 0;
-    left: 0;
-    width: 0.85rem;
-    height: 1.05rem;
-    opacity: 0;
-    pointer-events: none;
-    animation: write-cursor 1s steps(18, end) both;
-    animation-timeline: --unit-build;
-    animation-range: entry 0% cover 100%;
-  }
-
-  .unit-cursor::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--cursor-color);
-    clip-path: polygon(0 0, 0 100%, 30% 74%, 53% 100%, 68% 92%, 46% 68%, 82% 66%);
-    filter: drop-shadow(0 1px 2px #101114);
-  }
-
-  .unit-cursor::after {
-    content: attr(data-label);
-    position: absolute;
-    top: 0.58rem;
-    left: 0.55rem;
-    padding: 0.08rem 0.18rem;
-    border: 1px solid var(--cursor-color);
-    background: rgba(16, 17, 20, 0.96);
-    color: var(--cursor-color);
-    font-family: var(--font-mono);
-    font-size: 0.48rem;
-    font-weight: 500;
-    line-height: 1.1;
-  }
-
-  .build-unit > :not(.unit-cursor):not(.bracket) {
-    animation: write-text 1s steps(28, end) both;
-    animation-timeline: --unit-build;
-    animation-range: entry 0% cover 45%;
-  }
-
-  .build-unit > ul {
-    animation: none;
-  }
-
-  .build-unit > ul > li {
-    animation: write-text 1s steps(18, end) both;
-    animation-timeline: --unit-build;
-    animation-range: entry 20% cover 42%;
-  }
-
-  .build-unit > ul > li:nth-child(2) { animation-range: entry 30% cover 52%; }
-  .build-unit > ul > li:nth-child(3) { animation-range: entry 40% cover 62%; }
-  .build-unit > ul > li:nth-child(4) { animation-range: entry 50% cover 72%; }
-  .build-unit > ul > li:nth-child(5) { animation-range: entry 60% cover 82%; }
-  .build-unit > ul > li:nth-child(6) { animation-range: entry 70% cover 92%; }
-  .build-unit > ul > li:nth-child(7) { animation-range: entry 78% cover 100%; }
-
-  .build-unit > :nth-child(2):not(.unit-cursor) { animation-range: entry 0% cover 25%; }
-  .build-unit > :nth-child(3) { animation-range: entry 25% cover 50%; }
-  .build-unit > :nth-child(4) { animation-range: entry 50% cover 75%; }
-  .build-unit > :nth-child(5) { animation-range: entry 75% cover 95%; }
-  .invite-panel.build-unit > :nth-child(n + 6) { animation-range: entry 0% cover 100%; }
-  .invite-panel.build-unit > .eyebrow { animation-range: entry 0% cover 25%; }
-  .invite-panel.build-unit > h2 { animation-range: entry 25% cover 50%; }
-  .invite-panel.build-unit > .lede { animation-range: entry 50% cover 75%; }
-  .invite-panel.build-unit > .btn { animation-range: entry 75% cover 100%; }
+.build-unit {
+  position: relative;
 }
 
-@keyframes write-text {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
+.unit-cursor {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 0.85rem;
+  height: 1.05rem;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
-@keyframes write-cursor {
-  0% { left: 0; top: 0.9rem; opacity: 1; }
-  16% { left: 84%; top: 0.9rem; }
-  20% { left: 0; top: 24%; }
-  36% { left: 84%; top: 24%; }
-  40% { left: 0; top: 42%; }
-  56% { left: 84%; top: 42%; }
-  60% { left: 0; top: 60%; }
-  76% { left: 84%; top: 60%; }
-  80% { left: 0; top: 78%; }
-  96% { left: 84%; top: 78%; opacity: 1; }
-  100% { left: 96%; top: 78%; opacity: 0; }
+.unit-cursor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cursor-color);
+  clip-path: polygon(0 0, 0 100%, 30% 74%, 53% 100%, 68% 92%, 46% 68%, 82% 66%);
+  filter: drop-shadow(0 1px 2px #101114);
+}
+
+.unit-cursor::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 0.58rem;
+  left: 0.55rem;
+  padding: 0.08rem 0.18rem;
+  border: 1px solid var(--cursor-color);
+  background: rgba(16, 17, 20, 0.96);
+  color: var(--cursor-color);
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.has-build-anim .build-unit:not(.is-building):not(.is-built) > :not(.unit-cursor):not(.bracket):not(ul):not(.step-body),
+.has-build-anim .build-unit:not(.is-building):not(.is-built) > ul > li,
+.has-build-anim .build-unit:not(.is-building):not(.is-built) > .step-body > * {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
 }
 
 .hero-figure figcaption {
@@ -1654,6 +1603,13 @@ select:user-invalid {
   .unit-cursor {
     opacity: 1 !important;
     animation: none !important;
+  }
+
+  .has-build-anim .build-unit:not(.is-building):not(.is-built) > :not(.unit-cursor):not(.bracket):not(ul):not(.step-body),
+  .has-build-anim .build-unit:not(.is-building):not(.is-built) > ul > li,
+  .has-build-anim .build-unit:not(.is-building):not(.is-built) > .step-body > * {
+    opacity: 1 !important;
+    clip-path: none !important;
   }
 
   *,
