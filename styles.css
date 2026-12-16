@@ -187,6 +187,8 @@ address {
 ----------------------------------------------- */
 
 .btn {
+  position: relative;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -292,7 +294,7 @@ address {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 100;
   height: var(--header);
   background: rgba(16, 17, 20, 0.9);
   border-top: 2px solid var(--lime);
@@ -536,47 +538,229 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
   position: relative;
 }
 
-.unit-cursor {
+/* Swarm rebuild: units stay invisible (opacity only, never display/visibility) until their turn.
+   Keep this list in sync with UNIT_SELECTOR in swarm-rebuild.js. */
+.has-build-anim :is(
+  .site-header .brand,
+  .site-header .primary-nav,
+  .site-header .menu-open,
+  .hero .eyebrow,
+  .hero h1,
+  .hero-text,
+  .hero-actions,
+  .hero .status,
+  .hero .schematic,
+  .hero-figure figcaption,
+  .hero-strip,
+  .section-head,
+  .section .eyebrow,
+  .section h2,
+  .section .lede,
+  .build-unit,
+  .contact-copy,
+  .contact .form,
+  .site-footer .footer-grid,
+  .site-footer .footer-statement,
+  .site-footer .footer-bottom
+):not(.is-building):not(.is-built) {
+  opacity: 0;
+}
+
+.swarm-layer {
   position: absolute;
-  z-index: 5;
   top: 0;
   left: 0;
-  width: 0.85rem;
-  height: 1.05rem;
-  opacity: 0;
+  z-index: 105;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.swarm-layer * {
+  pointer-events: none;
+}
+
+.unit-cursor {
+  position: absolute;
+  z-index: 62;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin: -2px 0 0 -3px;
+  transform-origin: 3px 2px;
+  opacity: 0;
   will-change: transform, opacity;
 }
 
-.unit-cursor::before {
+.unit-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
+}
+
+.swarm-ghost {
+  position: absolute;
+  z-index: 60;
+  box-sizing: border-box;
+  border: 1px dashed rgba(240, 173, 139, 0.72);
+  background: rgba(240, 173, 139, 0.06);
+  will-change: transform, opacity;
+}
+
+.swarm-ruler-top,
+.swarm-ruler-left {
+  position: fixed;
+  z-index: 59;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.swarm-ruler-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(74, 163, 255, 0.45) 0 1px,
+    transparent 1px 16px
+  );
+  border-bottom: 1px solid rgba(74, 163, 255, 0.16);
+}
+
+.swarm-ruler-left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(74, 163, 255, 0.45) 0 1px,
+    transparent 1px 16px
+  );
+  border-right: 1px solid rgba(74, 163, 255, 0.16);
+}
+
+.swarm-skeleton {
+  position: absolute;
+  z-index: 60;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #4aa3ff;
+}
+
+.swarm-handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  box-sizing: border-box;
+  background: #4aa3ff;
+  border: 1px solid #fff;
+}
+
+.swarm-handle.tl { top: -3px; left: -3px; }
+.swarm-handle.tr { top: -3px; right: -3px; }
+.swarm-handle.bl { bottom: -3px; left: -3px; }
+.swarm-handle.br { bottom: -3px; right: -3px; }
+
+.swarm-badge {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  padding: 0.08rem 0.32rem;
+  background: #4aa3ff;
+  color: #101114;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.swarm-badge.is-inside {
+  top: auto;
+  bottom: 6px;
+  left: 6px;
+}
+
+.swarm-line {
+  position: absolute;
+  z-index: 61;
+  box-sizing: border-box;
+  border: 1px solid #4aa3ff;
+  border-right-width: 2px;
+  background: rgba(74, 163, 255, 0.06);
+  opacity: 0;
+  transform-origin: left center;
+}
+
+.swarm-ibeam {
+  position: absolute;
+  z-index: 61;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 18px;
+  box-sizing: border-box;
+  border-top: 1.5px solid #4aa3ff;
+  border-bottom: 1.5px solid #4aa3ff;
+  opacity: 0;
+}
+
+.swarm-ibeam::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: var(--cursor-color);
-  clip-path: polygon(0 0, 0 100%, 30% 74%, 53% 100%, 68% 92%, 46% 68%, 82% 66%);
-  filter: drop-shadow(0 1px 2px #101114);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  background: #4aa3ff;
+  transform: translateX(-50%);
 }
 
-.unit-cursor::after {
-  content: attr(data-label);
+.swarm-crosshair {
   position: absolute;
-  top: 0.58rem;
-  left: 0.55rem;
-  padding: 0.08rem 0.18rem;
-  border: 1px solid var(--cursor-color);
-  background: rgba(16, 17, 20, 0.96);
-  color: var(--cursor-color);
-  font-family: var(--font-mono);
-  font-size: 0.48rem;
-  font-weight: 500;
-  line-height: 1.1;
+  z-index: 62;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
 }
 
-.has-build-anim .build-unit:not(.is-building):not(.is-built) > :not(.unit-cursor):not(.bracket):not(ul):not(.step-body),
-.has-build-anim .build-unit:not(.is-building):not(.is-built) > ul > li,
-.has-build-anim .build-unit:not(.is-building):not(.is-built) > .step-body > * {
+.swarm-crosshair::before,
+.swarm-crosshair::after {
+  content: "";
+  position: absolute;
+  background: #4aa3ff;
+}
+
+.swarm-crosshair::before { top: 50%; left: 0; right: 0; height: 1.5px; }
+.swarm-crosshair::after { left: 50%; top: 0; bottom: 0; width: 1.5px; }
+
+.swarm-guide {
+  position: absolute;
+  z-index: 59;
   opacity: 0;
-  clip-path: inset(0 100% 0 0);
+  will-change: opacity;
+}
+
+.swarm-guide.is-h {
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed rgba(74, 163, 255, 0.34);
+}
+
+.swarm-guide.is-v {
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgba(74, 163, 255, 0.34);
 }
 
 .hero-figure figcaption {
@@ -593,6 +777,7 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
   height: auto;
   border: 1px solid var(--line);
   background: var(--bg-2);
+  pointer-events: none;
 }
 
 .schematic .k,
@@ -732,12 +917,12 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
   letter-spacing: -0.02em;
 }
 
-.hero-copy .eyebrow,
-.hero-copy h1,
-.hero-copy .hero-text,
-.hero-copy .hero-actions,
-.hero-copy .status,
-.hero-figure {
+html:not(.has-build-anim):not(.swarm-done) .hero-copy .eyebrow,
+html:not(.has-build-anim):not(.swarm-done) .hero-copy h1,
+html:not(.has-build-anim):not(.swarm-done) .hero-copy .hero-text,
+html:not(.has-build-anim):not(.swarm-done) .hero-copy .hero-actions,
+html:not(.has-build-anim):not(.swarm-done) .hero-copy .status,
+html:not(.has-build-anim):not(.swarm-done) .hero-figure {
   animation: fade-up 0.75s var(--ease) both;
 }
 
@@ -1185,6 +1370,8 @@ body:has(#contact:target) .primary-nav a[href="#contact"]:not(.btn) {
 }
 
 .form {
+  position: relative;
+  z-index: 6;
   display: grid;
   gap: 0.15rem;
   padding: 1.35rem;
@@ -1487,7 +1674,7 @@ select:user-invalid {
     display: flex;
     position: fixed;
     inset: 0;
-    z-index: 80;
+    z-index: 110;
     flex-direction: column;
     background: rgba(16, 17, 20, 0.98);
     overflow: auto;
@@ -1616,16 +1803,13 @@ select:user-invalid {
     scroll-behavior: auto;
   }
 
-  .unit-cursor {
-    opacity: 1 !important;
-    animation: none !important;
-  }
-
-  .has-build-anim .build-unit:not(.is-building):not(.is-built) > :not(.unit-cursor):not(.bracket):not(ul):not(.step-body),
-  .has-build-anim .build-unit:not(.is-building):not(.is-built) > ul > li,
-  .has-build-anim .build-unit:not(.is-building):not(.is-built) > .step-body > * {
+  .has-build-anim :is(*) {
     opacity: 1 !important;
     clip-path: none !important;
+  }
+
+  .swarm-layer {
+    display: none !important;
   }
 
   *,

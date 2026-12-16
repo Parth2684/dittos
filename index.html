@@ -23,6 +23,10 @@
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       document.documentElement.classList.add("has-build-anim");
+      // Failsafe: if swarm-rebuild.js never starts, never leave content hidden.
+      setTimeout(function () {
+        if (!window.__swarmStarted) document.documentElement.classList.remove("has-build-anim");
+      }, 3000);
     }
   </script>
 </head>
@@ -182,19 +186,16 @@
         <p class="lede about-lede">At Dittos, we believe great ideas deserve great execution. We work alongside businesses and founders to transform complex challenges into dependable digital solutions.</p>
         <ol class="principles">
         <li class="principle build-unit">
-            <span class="unit-cursor tone-lime" data-label="01" aria-hidden="true"></span>
             <span class="principle-num">01</span>
             <h3>Think beyond the code.</h3>
             <p>We understand the problem before choosing the technology.</p>
           </li>
         <li class="principle build-unit">
-            <span class="unit-cursor tone-blue" data-label="02" aria-hidden="true"></span>
             <span class="principle-num">02</span>
             <h3>Engineer with purpose.</h3>
             <p>Every technical decision should serve a real business objective.</p>
           </li>
         <li class="principle build-unit">
-            <span class="unit-cursor tone-peach" data-label="03" aria-hidden="true"></span>
             <span class="principle-num">03</span>
             <h3>Build for what comes next.</h3>
             <p>We create systems that can evolve alongside your business.</p>
@@ -213,7 +214,6 @@
 
         <div class="services">
           <article class="service build-unit" id="web">
-            <span class="unit-cursor tone-lime" data-label="04" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -240,7 +240,6 @@
           </article>
 
           <article class="service build-unit" id="desktop">
-            <span class="unit-cursor tone-blue" data-label="05" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -262,7 +261,6 @@
           </article>
 
           <article class="service build-unit" id="cloud">
-            <span class="unit-cursor tone-peach" data-label="06" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -285,7 +283,6 @@
           </article>
 
           <article class="service build-unit" id="ai">
-            <span class="unit-cursor tone-white" data-label="07" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -310,7 +307,6 @@
           </article>
 
           <article class="service build-unit" id="consulting">
-            <span class="unit-cursor tone-lime" data-label="08" aria-hidden="true"></span>
             <div class="service-top">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
@@ -342,7 +338,6 @@
 
         <div class="stack-grid">
           <div class="stack-group build-unit">
-            <span class="unit-cursor tone-blue" data-label="09" aria-hidden="true"></span>
             <h3>Languages</h3>
             <ul>
               <li>Rust</li>
@@ -351,7 +346,6 @@
             </ul>
           </div>
           <div class="stack-group build-unit">
-            <span class="unit-cursor tone-peach" data-label="10" aria-hidden="true"></span>
             <h3>Web</h3>
             <ul>
               <li>React</li>
@@ -362,7 +356,6 @@
             </ul>
           </div>
           <div class="stack-group build-unit">
-            <span class="unit-cursor tone-white" data-label="11" aria-hidden="true"></span>
             <h3>Desktop</h3>
             <ul>
               <li>Tauri</li>
@@ -370,7 +363,6 @@
             </ul>
           </div>
           <div class="stack-group build-unit">
-            <span class="unit-cursor tone-lime" data-label="12" aria-hidden="true"></span>
             <h3>Infrastructure</h3>
             <ul>
               <li>AWS</li>
@@ -380,7 +372,6 @@
             </ul>
           </div>
           <div class="stack-group build-unit">
-            <span class="unit-cursor tone-blue" data-label="13" aria-hidden="true"></span>
             <h3>Databases</h3>
             <ul>
               <li>PostgreSQL</li>
@@ -393,7 +384,6 @@
             </ul>
           </div>
           <div class="stack-group build-unit">
-            <span class="unit-cursor tone-peach" data-label="14" aria-hidden="true"></span>
             <h3>AI</h3>
             <ul>
               <li>Retrieval-augmented generation (RAG)</li>
@@ -412,25 +402,21 @@
         <h2 id="why-heading">More than development. A genuine engineering partner.</h2>
         <div class="why-grid">
           <article class="why-item build-unit">
-            <span class="unit-cursor tone-white" data-label="15" aria-hidden="true"></span>
             <span class="why-num">01</span>
             <h3>Engineering-first mindset.</h3>
             <p>We focus on building dependable solutions, not simply delivering code.</p>
           </article>
           <article class="why-item build-unit">
-            <span class="unit-cursor tone-lime" data-label="16" aria-hidden="true"></span>
             <span class="why-num">02</span>
             <h3>End-to-end execution.</h3>
             <p>From architecture and development to deployment and ongoing support.</p>
           </article>
           <article class="why-item build-unit">
-            <span class="unit-cursor tone-blue" data-label="17" aria-hidden="true"></span>
             <span class="why-num">03</span>
             <h3>Practical technology choices.</h3>
             <p>We select tools based on performance, maintainability and business requirements.</p>
           </article>
           <article class="why-item build-unit">
-            <span class="unit-cursor tone-peach" data-label="18" aria-hidden="true"></span>
             <span class="why-num">04</span>
             <h3>Built for collaboration.</h3>
             <p>We work closely with clients, communicate clearly and maintain transparency throughout the development process.</p>
@@ -445,7 +431,6 @@
         <h2 id="process-heading">From idea to execution.</h2>
         <ol class="timeline">
           <li class="build-unit">
-            <span class="unit-cursor tone-white" data-label="19" aria-hidden="true"></span>
             <div class="step-index">01</div>
             <div class="step-body">
               <h3>Discover</h3>
@@ -453,7 +438,6 @@
             </div>
           </li>
           <li class="build-unit">
-            <span class="unit-cursor tone-lime" data-label="20" aria-hidden="true"></span>
             <div class="step-index">02</div>
             <div class="step-body">
               <h3>Define</h3>
@@ -461,7 +445,6 @@
             </div>
           </li>
           <li class="build-unit">
-            <span class="unit-cursor tone-blue" data-label="21" aria-hidden="true"></span>
             <div class="step-index">03</div>
             <div class="step-body">
               <h3>Engineer</h3>
@@ -469,7 +452,6 @@
             </div>
           </li>
           <li class="build-unit">
-            <span class="unit-cursor tone-peach" data-label="22" aria-hidden="true"></span>
             <div class="step-index">04</div>
             <div class="step-body">
               <h3>Deploy</h3>
@@ -477,7 +459,6 @@
             </div>
           </li>
           <li class="build-unit">
-            <span class="unit-cursor tone-white" data-label="23" aria-hidden="true"></span>
             <div class="step-index">05</div>
             <div class="step-body">
               <h3>Evolve</h3>
@@ -491,7 +472,6 @@
     <section class="section invite" id="start" aria-labelledby="invite-heading">
       <div class="wrap">
         <div class="invite-panel build-unit">
-          <span class="unit-cursor tone-lime" data-label="24" aria-hidden="true"></span>
           <span class="bracket bracket-tl" aria-hidden="true"></span>
           <span class="bracket bracket-tr" aria-hidden="true"></span>
           <span class="bracket bracket-bl" aria-hidden="true"></span>
@@ -609,346 +589,6 @@
       </div>
     </div>
   </footer>
-  <script>
-    (() => {
-      if (!document.documentElement.classList.contains("has-build-anim")) return;
-      const units = document.querySelectorAll(".build-unit");
-      if (!units.length) return;
-
-      const clamp = (min, max, val) => Math.min(max, Math.max(min, val));
-      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-      const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
-
-      const cubicBezier = (p0, p1, p2, p3, t) => {
-        const u = 1 - t;
-        return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
-      };
-
-      const collectTargets = (unit) => {
-        const targets = [];
-        for (const child of unit.children) {
-          if (child.classList.contains("unit-cursor") || child.classList.contains("bracket")) continue;
-          if (child.tagName === "UL" || child.classList.contains("step-body")) {
-            targets.push(...child.children);
-          } else {
-            targets.push(child);
-          }
-        }
-        return targets;
-      };
-
-      const getSegments = (el, unitRect) => {
-        const elRect = el.getBoundingClientRect();
-        if (elRect.width < 1 || elRect.height < 1) return [];
-
-        const isBoxElement =
-          el.classList.contains("service-top") ||
-          el.classList.contains("step-index") ||
-          el.classList.contains("btn") ||
-          Boolean(el.closest(".stack-group > ul"));
-
-        if (isBoxElement) {
-          return [
-            {
-              el,
-              elRect,
-              left: elRect.left - unitRect.left,
-              right: elRect.right - unitRect.left,
-              top: elRect.top - unitRect.top,
-              bottom: elRect.bottom - unitRect.top,
-            },
-          ];
-        }
-
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        const raw = [];
-        for (const r of range.getClientRects()) {
-          if (r.width < 2 || r.height < 2) continue;
-          const cy = r.top + r.height / 2;
-          const last = raw[raw.length - 1];
-          if (last && Math.abs(cy - (last.top + last.bottom) / 2) < 8) {
-            last.left = Math.min(last.left, r.left);
-            last.right = Math.max(last.right, r.right);
-            last.top = Math.min(last.top, r.top);
-            last.bottom = Math.max(last.bottom, r.bottom);
-          } else {
-            raw.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
-          }
-        }
-
-        if (!raw.length) {
-          raw.push({ left: elRect.left, right: elRect.right, top: elRect.top, bottom: elRect.bottom });
-        }
-
-        if (el.classList.contains("eyebrow")) {
-          raw[0].left = elRect.left;
-          raw[0].right = Math.min(elRect.right, raw[0].right + 44);
-        } else if (el.matches(".caps > li")) {
-          raw[0].left = Math.min(raw[0].left, elRect.left);
-        }
-
-        return raw.map((r) => ({
-          el,
-          elRect,
-          left: r.left - unitRect.left,
-          right: r.right - unitRect.left,
-          top: r.top - unitRect.top,
-          bottom: r.bottom - unitRect.top,
-        }));
-      };
-
-      const buildCursorFrames = (segments, entryEnd, lastEnd, totalMs) => {
-        const frames = [];
-        const stepMs = 16;
-        const count = Math.max(24, Math.ceil(totalMs / stepMs));
-        const first = segments[0];
-        const last = segments[segments.length - 1];
-        const startX = Math.max(0, first.sx - 14);
-        const startY = Math.max(0, first.sy - 8);
-        const exitX = last.ex + 18;
-        const exitY = last.ey + 8;
-
-        for (let k = 0; k <= count; k++) {
-          const t = (k / count) * totalMs;
-          let x = first.sx;
-          let y = first.sy;
-          let opacity = 1;
-          let scale = 1;
-
-          if (t <= entryEnd) {
-            const u = easeOutCubic(t / entryEnd);
-            x = startX + (first.sx - startX) * u;
-            y = startY + (first.sy - startY) * u;
-            opacity = clamp(0, 1, u * 1.25);
-            scale = 0.85 + 0.15 * u;
-          } else if (t >= lastEnd) {
-            const u = easeOutCubic((t - lastEnd) / Math.max(1, totalMs - lastEnd));
-            x = last.ex + (exitX - last.ex) * u;
-            y = last.ey + (exitY - last.ey) * u;
-            opacity = 1 - u;
-            scale = 1 - 0.08 * u;
-          } else {
-            for (let i = 0; i < segments.length; i++) {
-              const seg = segments[i];
-              if (i > 0 && t >= seg.tMoveStart && t < seg.tStart) {
-                const prev = segments[i - 1];
-                const u = easeInOutCubic((t - seg.tMoveStart) / Math.max(1, seg.tStart - seg.tMoveStart));
-                const dx = seg.sx - prev.ex;
-                const dy = seg.sy - prev.ey;
-                const p1x = prev.ex + dx * 0.25;
-                const p1y = prev.ey + dy * 0.65;
-                const p2x = seg.sx - dx * 0.15;
-                const p2y = seg.sy - Math.sign(dy) * 4;
-                x = cubicBezier(prev.ex, p1x, p2x, seg.sx, u);
-                y = cubicBezier(prev.ey, p1y, p2y, seg.sy, u);
-                scale = 1 - 0.03 * Math.sin(u * Math.PI);
-                break;
-              }
-              if (t >= seg.tStart && t <= seg.tEnd) {
-                const u = easeInOutSine((t - seg.tStart) / Math.max(1, seg.tEnd - seg.tStart));
-                x = seg.sx + (seg.ex - seg.sx) * u;
-                y = seg.sy + Math.sin(u * Math.PI) * 1.5;
-                break;
-              }
-            }
-          }
-
-          frames.push({
-            transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`,
-            opacity: Number(opacity.toFixed(3)),
-          });
-        }
-
-        return frames;
-      };
-
-      const animateUnit = (unit, batchDelay) => {
-        const cursor = unit.querySelector(".unit-cursor");
-        const unitRect = unit.getBoundingClientRect();
-        const targets = collectTargets(unit);
-        const byEl = new Map();
-        const segments = [];
-
-        for (const el of targets) {
-          const segs = getSegments(el, unitRect);
-          if (!segs.length) continue;
-          byEl.set(el, segs);
-          segments.push(...segs);
-        }
-
-        if (!cursor || !segments.length) {
-          unit.classList.add("is-built");
-          return;
-        }
-
-        const entryMs = 110;
-        const exitMs = 175;
-        let t = entryMs;
-
-        for (let i = 0; i < segments.length; i++) {
-          const seg = segments[i];
-          seg.sx = seg.left;
-          seg.sy = seg.top + (seg.bottom - seg.top) * 0.52;
-          seg.ex = seg.right;
-          seg.ey = seg.sy;
-
-          if (i > 0) {
-            const prev = segments[i - 1];
-            const dist = Math.hypot(seg.sx - prev.ex, seg.sy - prev.ey);
-            const moveMs = clamp(55, 195, 45 + dist * 0.34);
-            seg.tMoveStart = t;
-            t += moveMs;
-          } else {
-            seg.tMoveStart = entryMs;
-          }
-
-          const sweepMs = clamp(115, 275, 85 + Math.max(12, seg.ex - seg.sx) * 0.42);
-          seg.tStart = t;
-          t += sweepMs;
-          seg.tEnd = t;
-        }
-
-        const rawLastEnd = t;
-        const rawTotal = rawLastEnd + exitMs;
-        const scale = rawTotal > 2050 ? 2050 / rawTotal : 1;
-
-        for (const seg of segments) {
-          seg.tMoveStart *= scale;
-          seg.tStart *= scale;
-          seg.tEnd *= scale;
-        }
-
-        const entryEnd = entryMs * scale;
-        const lastEnd = rawLastEnd * scale;
-        const totalMs = rawTotal * scale;
-
-        const anims = [];
-        const cursorAnim = cursor.animate(buildCursorFrames(segments, entryEnd, lastEnd, totalMs), {
-          duration: totalMs,
-          delay: batchDelay,
-          easing: "linear",
-          fill: "both",
-        });
-        anims.push(cursorAnim);
-
-        for (const [el, segs] of byEl.entries()) {
-          const elRect = segs[0].elRect;
-          const elLeft = elRect.left - unitRect.left;
-          const elTop = elRect.top - unitRect.top;
-          const elW = elRect.width;
-          const elH = elRect.height;
-          const elStart = segs[0].tStart;
-          const elEnd = segs[segs.length - 1].tEnd;
-          const elDur = Math.max(80, elEnd - elStart);
-
-          if (segs.length === 1) {
-            const s = segs[0];
-            const startRight = Math.max(-8, Math.ceil(elW - (s.left - elLeft) + 4));
-            const endRight = Math.max(-8, Math.floor(elW - (s.right - elLeft) - 8));
-            anims.push(
-              el.animate(
-                [
-                  { opacity: 0, clipPath: `inset(-8px ${startRight}px -8px -8px)` },
-                  { opacity: 1, clipPath: `inset(-8px ${Math.round(startRight * 0.8 + endRight * 0.2)}px -8px -8px)`, offset: 0.18 },
-                  { opacity: 1, clipPath: `inset(-8px ${endRight}px -8px -8px)` },
-                ],
-                {
-                  duration: elDur,
-                  delay: batchDelay + elStart,
-                  easing: "cubic-bezier(0.45, 0.05, 0.55, 0.95)",
-                  fill: "both",
-                }
-              )
-            );
-          } else {
-            const W = Math.ceil(elW + 10);
-            const H = Math.ceil(elH + 10);
-            const frames = [];
-            let prevPoly = null;
-
-            for (let j = 0; j < segs.length; j++) {
-              const s = segs[j];
-              const splitY =
-                j === 0 ? -8 : Math.round((segs[j - 1].bottom - elTop + (s.top - elTop)) / 2);
-              const lineBottom = j === segs.length - 1 ? H : Math.round(s.bottom - elTop + 6);
-              const startX = Math.max(-8, Math.round(s.left - elLeft - 4));
-              const endX = Math.min(W, Math.round(s.right - elLeft + 8));
-
-              const offStart = clamp(0, 1, (s.tStart - elStart) / elDur);
-              const offEnd = clamp(0, 1, (s.tEnd - elStart) / elDur);
-
-              const startPoly = `polygon(-8px -8px, ${W}px -8px, ${W}px ${splitY}px, ${startX}px ${splitY}px, ${startX}px ${lineBottom}px, -8px ${lineBottom}px)`;
-              const endPoly = `polygon(-8px -8px, ${W}px -8px, ${W}px ${splitY}px, ${endX}px ${splitY}px, ${endX}px ${lineBottom}px, -8px ${lineBottom}px)`;
-
-              if (j > 0 && prevPoly) {
-                frames.push({
-                  opacity: 1,
-                  clipPath: prevPoly,
-                  offset: Math.max(frames[frames.length - 1].offset + 0.0001, offStart - 0.0001),
-                });
-              }
-
-              frames.push({ opacity: j === 0 ? 0 : 1, clipPath: startPoly, offset: offStart });
-              if (j === 0) {
-                const midX = Math.round(startX + (endX - startX) * 0.16);
-                const midPoly = `polygon(-8px -8px, ${W}px -8px, ${W}px ${splitY}px, ${midX}px ${splitY}px, ${midX}px ${lineBottom}px, -8px ${lineBottom}px)`;
-                frames.push({
-                  opacity: 1,
-                  clipPath: midPoly,
-                  offset: Math.min(offEnd - 0.0001, offStart + (offEnd - offStart) * 0.16),
-                });
-              }
-              frames.push({ opacity: 1, clipPath: endPoly, offset: offEnd });
-              prevPoly = endPoly;
-            }
-
-            anims.push(
-              el.animate(frames, {
-                duration: elDur,
-                delay: batchDelay + elStart,
-                easing: "linear",
-                fill: "both",
-              })
-            );
-          }
-        }
-
-        unit.classList.add("is-building");
-        cursorAnim.onfinish = () => {
-          unit.classList.remove("is-building");
-          unit.classList.add("is-built");
-          for (const anim of anims) anim.cancel();
-        };
-      };
-
-      const startObserver = () => {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            let batchIndex = 0;
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const unit = entry.target;
-              observer.unobserve(unit);
-              animateUnit(unit, Math.min(batchIndex, 4) * 90);
-              batchIndex += 1;
-            }
-          },
-          {
-            threshold: 0.08,
-            rootMargin: "0px 0px -24px 0px",
-          }
-        );
-
-        for (const unit of units) {
-          observer.observe(unit);
-        }
-      };
-
-      const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      Promise.race([fontsReady, new Promise((resolve) => setTimeout(resolve, 400))]).then(startObserver);
-    })();
-  </script>
+  <script src="swarm-rebuild.js" defer></script>
 </body>
 </html>
