@@ -2,593 +2,1064 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DITTOS — Your idea. Our execution.</title>
-  <meta name="description" content="Dittos is an independent software engineering studio. We design, build and run digital products, intelligent systems and cloud infrastructure for startups and businesses in India and worldwide.">
-  <meta name="theme-color" content="#101114">
-  <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://YOURDOMAIN.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="DITTOS">
-  <meta property="og:title" content="DITTOS — Your idea. Our execution.">
-  <meta property="og:description" content="Dittos is an independent software engineering studio. We design, build and run digital products, intelligent systems and cloud infrastructure for teams in India and worldwide.">
-  <meta property="og:url" content="https://YOURDOMAIN.com/">
-  <meta property="og:locale" content="en_IN">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='14' height='14' fill='none' stroke='%23B7F36B' stroke-width='2'/%3E%3Crect x='12' y='12' width='14' height='14' fill='%23B7F36B'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dittos — Build, deploy, and scale — exactly as envisioned.</title>
+  <meta name="description" content="End-to-end web development, DevOps engineering, and cloud infrastructure. Dittos brings your exact product vision to production, flawlessly.">
+  <meta name="theme-color" content="#1D6FF2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9.5' cy='9.5' r='4.5' fill='%231D6FF2'/%3E%3Ccircle cx='22.5' cy='9.5' r='4.5' fill='%235B9BFF'/%3E%3Ccircle cx='9.5' cy='22.5' r='4.5' fill='%235B9BFF'/%3E%3Ccircle cx='22.5' cy='22.5' r='4.5' fill='%231D6FF2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    if (
-      "IntersectionObserver" in window &&
-      typeof HTMLElement.prototype.animate === "function" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      document.documentElement.classList.add("has-build-anim");
-      // Failsafe: if swarm-rebuild.js never starts, never leave content hidden.
-      setTimeout(function () {
-        if (!window.__swarmStarted) document.documentElement.classList.remove("has-build-anim");
-      }, 3000);
-    }
-  </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link visually-hidden" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <div class="wrap header-bar">
-      <a class="brand" href="#top" aria-label="DITTOS, home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">DITTOS</span>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="dittos home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <circle cx="6.5" cy="6.5" r="3.4" fill="#1D6FF2"/>
+            <circle cx="17.5" cy="6.5" r="3.4" fill="#60A5FA"/>
+            <circle cx="6.5" cy="17.5" r="3.4" fill="#60A5FA"/>
+            <circle cx="17.5" cy="17.5" r="3.4" fill="#1D6FF2"/>
+          </svg>
+        </span>
+        <span class="brand-name">dittos</span>
       </a>
 
-      <nav class="primary-nav" aria-label="Primary">
-        <a href="#top">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-primary btn-small" href="#contact">Start a project</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#devops">DevOps &amp; Cloud</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li class="menu-cta-item">
+            <a class="btn btn-primary btn-sm" href="#contact">Let's talk with us</a>
+          </li>
+        </ul>
       </nav>
 
-      <a class="menu-open" href="#site-menu">
-        <span class="sr-only">Open menu</span>
-        <span class="burger" aria-hidden="true"></span>
-      </a>
+      <a class="btn btn-primary btn-sm header-cta" href="#contact">Let's talk with us</a>
     </div>
   </header>
 
-  <nav id="site-menu" class="site-menu" aria-label="Mobile">
-    <div class="wrap menu-bar">
-      <a class="brand" href="#top" aria-label="DITTOS, home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">DITTOS</span>
-      </a>
-      <a class="menu-close" href="#top">Close</a>
-    </div>
-    <div class="wrap menu-links">
-      <a href="#top"><span>00</span> Home</a>
-      <a href="#services"><span>01</span> Services</a>
-      <a href="#about"><span>02</span> About</a>
-      <a href="#process"><span>03</span> Process</a>
-      <a href="#contact"><span>04</span> Contact</a>
-      <a class="btn btn-primary menu-cta" href="#contact">Start a project</a>
-    </div>
-  </nav>
-
   <main id="main" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Independent software engineering studio</p>
+    <!-- Hero Canvas -->
+    <section class="hero-section" id="top" aria-labelledby="hero-heading">
+      <div class="hero-board">
+        <!-- Centerpiece -->
+        <div class="hero-center">
+          <div class="hero-app-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44">
+              <defs>
+                <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#93C5FD"/>
+                  <stop offset="100%" stop-color="#3B82F6"/>
+                </linearGradient>
+                <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+                <linearGradient id="cubeRight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#60A5FA"/>
+                  <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+              </defs>
+              <!-- Back-right cube -->
+              <g transform="translate(27, 8)">
+                <polygon points="14,0 26,6.5 14,13 2,6.5" fill="url(#cubeTop)"/>
+                <polygon points="2,6.5 14,13 14,26 2,19.5" fill="url(#cubeLeft)"/>
+                <polygon points="26,6.5 26,19.5 14,26 14,13" fill="url(#cubeRight)"/>
+              </g>
+              <!-- Front-left cube -->
+              <g transform="translate(9, 25)">
+                <polygon points="14,0 26,6.5 14,13 2,6.5" fill="url(#cubeTop)"/>
+                <polygon points="2,6.5 14,13 14,26 2,19.5" fill="url(#cubeLeft)"/>
+                <polygon points="26,6.5 26,19.5 14,26 14,13" fill="url(#cubeRight)"/>
+              </g>
+              <!-- Connecting sync arrows -->
+              <path d="M16 25 C15 16, 20 12, 27 12" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M24 9.5 L28 12 L24.5 14.5" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M49 38 C50 47, 45 51, 38 51" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M41 53.5 L37 51 L40.5 48.5" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
           <h1 id="hero-heading">
-            <span class="line">Your idea.</span>
-            <span class="line accent">Our execution.</span>
+            Build, deploy, and scale<br>
+            &mdash; exactly as envisioned.
           </h1>
-          <p class="hero-text">We design, engineer and deliver modern digital products, intelligent systems and scalable infrastructure that move businesses forward.</p>
+
+          <p class="hero-subtitle">
+            End-to-end web development, DevOps engineering, and cloud infrastructure.<br>
+            We bring your exact product vision to production, flawlessly.
+          </p>
+
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Start a project</a>
-            <a class="btn btn-ghost" href="#services">Explore our services</a>
+            <a class="btn btn-primary btn-lg" href="#contact">Let's talk with us</a>
           </div>
-          <p class="status"><span class="status-dot" aria-hidden="true"></span> India · Working worldwide</p>
+
+          <p class="hero-trust">
+            <span>Free consultation</span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <span>Fast deployment</span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <span>Zero friction</span>
+          </p>
         </div>
 
-        <figure class="hero-figure">
-          <svg class="schematic" viewBox="0 0 640 540" role="img" aria-labelledby="diag-title diag-desc">
-            <title id="diag-title">Abstract engineering schematic</title>
-            <desc id="diag-desc">A system diagram connecting idea, engineering core, state and release across an infrastructure plane.</desc>
-            <defs>
-              <pattern id="diag-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-                <path d="M28 0 H0 V28" fill="none" stroke="#292C33" stroke-width="1"></path>
-              </pattern>
-            </defs>
-            <rect x="8" y="8" width="624" height="524" fill="#181A1F"></rect>
-            <rect x="8" y="8" width="624" height="524" fill="url(#diag-grid)" opacity="0.55"></rect>
-            <rect x="8.5" y="8.5" width="623" height="523" fill="none" stroke="#292C33"></rect>
-            <path class="corner" d="M8.5 28.5 V8.5 H28.5"></path>
-            <path class="corner corner-tr" d="M611.5 8.5 H631.5 V28.5"></path>
-            <path class="corner corner-br" d="M631.5 511.5 V531.5 H611.5"></path>
-            <path class="corner corner-bl" d="M28.5 531.5 H8.5 V511.5"></path>
-            <text class="k" x="24" y="40">FIG. 01  /  BUILD PLANE</text>
-            <circle class="live-dot" cx="574" cy="36" r="3.5"></circle>
-            <text class="k hot" x="616" y="40" text-anchor="end">LIVE</text>
-            <path d="M24 60 H616" fill="none" stroke="#292C33"></path>
-
-            <path class="flow" d="M196 142 H240"></path>
-            <path class="flow" d="M400 142 H444"></path>
-            <path class="flow" d="M320 200 V248"></path>
-            <path class="flow" d="M320 348 V372"></path>
-
-            <rect class="node" x="36" y="92" width="160" height="100"></rect>
-            <rect class="node core" x="240" y="84" width="160" height="116"></rect>
-            <rect class="node" x="444" y="92" width="160" height="100"></rect>
-            <rect class="node" x="240" y="248" width="160" height="100"></rect>
-
-            <rect class="port" x="193" y="139" width="6" height="6"></rect>
-            <rect class="port" x="237" y="139" width="6" height="6"></rect>
-            <rect class="port" x="397" y="139" width="6" height="6"></rect>
-            <rect class="port" x="441" y="139" width="6" height="6"></rect>
-            <rect class="port" x="317" y="197" width="6" height="6"></rect>
-            <rect class="port" x="317" y="245" width="6" height="6"></rect>
-
-            <text class="k" x="52" y="118">01</text>
-            <text class="t" x="52" y="146">Idea</text>
-            <text class="s" x="52" y="170">Intake</text>
-
-            <text class="k" x="256" y="114">02</text>
-            <text class="t" x="256" y="146">Core</text>
-            <text class="s hot" x="256" y="174">Execution</text>
-
-            <text class="k" x="460" y="118">03</text>
-            <text class="t" x="460" y="146">Ship</text>
-            <text class="s" x="460" y="170">Release</text>
-
-            <text class="k" x="256" y="274">04</text>
-            <text class="t" x="256" y="304">State</text>
-            <text class="s" x="256" y="328">Persist</text>
-
-            <rect class="plane" x="36" y="372" width="568" height="46"></rect>
-            <text class="k" x="320" y="399" text-anchor="middle">INFRASTRUCTURE PLANE</text>
-
-            <rect class="term" x="36" y="436" width="568" height="80"></rect>
-            <text class="term-line" x="52" y="459"><tspan class="prompt">▸</tspan> discover  →  define  →  engineer</text>
-            <text class="term-line" x="52" y="480"><tspan class="prompt">▸</tspan> deploy on production infrastructure</text>
-            <text class="term-line" x="52" y="501"><tspan class="prompt">▸</tspan> evolve as the product grows</text>
-          </svg>
-          <figcaption>Fig. 01 — Idea, core, state, release</figcaption>
-        </figure>
-      </div>
-
-      <div class="hero-strip" aria-label="How we work">
-        <div class="wrap strip-grid">
-          <div>
-            <span>01</span>
-            <p>Software engineering</p>
+        <!-- Floating Card 1: Sticky Note + Mini Terminal (Top Left) -->
+        <aside class="hero-card card-sticky-wrap" aria-label="Engineering note">
+          <div class="sticky-note">
+            <span class="pushpin" aria-hidden="true"></span>
+            <p class="sticky-text">
+              Concept to Code: We build bespoke web applications, high-performance platforms, and automated cloud systems engineered for scale.
+            </p>
           </div>
-          <div>
-            <span>02</span>
-            <p>Design through production</p>
+
+          <div class="mini-terminal" aria-hidden="true">
+            <div class="terminal-bar">
+              <span class="t-dot t-red"></span>
+              <span class="t-dot t-amber"></span>
+              <span class="t-dot t-green"></span>
+            </div>
+            <div class="terminal-lines">
+              <span class="skel skel-lg"></span>
+              <span class="skel skel-sm"></span>
+              <span class="skel skel-md"></span>
+            </div>
+            <div class="terminal-cmd">
+              <code>git push origin main</code>
+              <span class="deploy-pill">&rarr; Deployed</span>
+            </div>
           </div>
-          <div>
-            <span>03</span>
-            <p>India and worldwide</p>
+        </aside>
+
+        <!-- Floating Card 2: Let's talk with us (Top Right — Clickable Official Profiles) -->
+        <!-- TODO: Replace the Gmail, LinkedIn, and X URLs below with Dittos' official profile links -->
+        <aside class="hero-card card-connect" aria-label="Direct contact channels">
+          <div class="folder-tab" aria-hidden="true"></div>
+          <div class="folder-body">
+            <div class="connect-head">
+              <p class="card-kicker">Let's talk with us</p>
+              <span class="click-here-badge" aria-hidden="true">Click here &darr;</span>
+            </div>
+            <div class="social-tiles">
+              <a
+                class="social-tile"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@dittos.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Send us an email via Gmail"
+              >
+                <svg aria-hidden="true" viewBox="0 0 48 48" width="34" height="34">
+                  <path fill="#4285F4" d="M6 14.5V36c0 1.65 1.35 3 3 3h5V23.2L6 17.2v-2.7z"/>
+                  <path fill="#34A853" d="M42 14.5V36c0 1.65-1.35 3-3 3h-5V23.2l8-6v-2.7z"/>
+                  <path fill="#FBBC05" d="M34 23.2V11.8L24 19.3l-10-7.5v11.4l10 7.5 10-7.5z"/>
+                  <path fill="#EA4335" d="M6 14.5v2.7l8 6V11.8L9.6 8.5C7.5 6.9 6 8.4 6 11v3.5z"/>
+                  <path fill="#C5221F" d="M42 14.5v2.7l-8 6V11.8l4.4-3.3c2.1-1.6 3.6-.1 3.6 2.5v3.5z"/>
+                </svg>
+                <span class="tile-tooltip" aria-hidden="true">Gmail</span>
+              </a>
+
+              <a
+                class="social-tile"
+                href="https://www.linkedin.com/company/dittos/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Dittos official LinkedIn profile"
+              >
+                <svg aria-hidden="true" viewBox="0 0 48 48" width="34" height="34">
+                  <rect x="6" y="6" width="36" height="36" rx="7" fill="#0A66C2"/>
+                  <circle cx="16.5" cy="17" r="2.6" fill="#FFFFFF"/>
+                  <rect x="14.2" y="21.5" width="4.6" height="14.5" rx="1" fill="#FFFFFF"/>
+                  <path fill="#FFFFFF" d="M22.5 21.5H27v2c.8-1.4 2.4-2.4 4.6-2.4 4.1 0 5.9 2.6 5.9 6.6V36h-4.6v-7.4c0-2.1-.8-3.4-2.6-3.4-1.8 0-3 1.2-3 3.4V36h-4.8V21.5z"/>
+                </svg>
+                <span class="tile-tooltip" aria-hidden="true">LinkedIn</span>
+              </a>
+
+              <a
+                class="social-tile"
+                href="https://x.com/dittos"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Dittos official X profile"
+              >
+                <svg aria-hidden="true" viewBox="0 0 48 48" width="32" height="32">
+                  <path fill="#0F172A" d="M35.9 9h5.3L29.6 22.3 43.2 40H32.5l-8.4-11-9.6 11H9.2l12.4-14.2L8.6 9h11l7.6 10L35.9 9zm-1.9 27.8h2.9L18.1 12.1H15l19 24.7z"/>
+                </svg>
+                <span class="tile-tooltip" aria-hidden="true">X</span>
+              </a>
+            </div>
+            <p class="card-foot">Direct message &bull; Quick response &bull; Schedule a call</p>
           </div>
-          <div>
-            <span>04</span>
-            <p>Direct collaboration</p>
+        </aside>
+
+        <!-- Floating Card 3: Active Builds (Bottom Left) -->
+        <aside class="hero-card card-builds" aria-label="Active builds status">
+          <div class="card-head">
+            <h2>Active Builds</h2>
+            <p>Project Delivery</p>
           </div>
-        </div>
+
+          <ul class="build-list">
+            <li class="build-row">
+              <div class="build-title">
+                <span class="status-dot dot-blue" aria-hidden="true"></span>
+                <span>Fintech Web App &mdash; 100% Deployed</span>
+              </div>
+              <div class="build-meta">
+                <div class="progress-track" role="img" aria-label="100% deployed">
+                  <span class="progress-fill fill-blue" style="inline-size: 100%;"></span>
+                </div>
+                <div class="avatar-stack" aria-hidden="true">
+                  <span class="avatar av-1">A</span>
+                  <span class="avatar av-2">R</span>
+                  <span class="avatar av-3">S</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="build-row">
+              <div class="build-title">
+                <span class="status-dot dot-green" aria-hidden="true"></span>
+                <span>AWS Infrastructure &mdash; Complete</span>
+              </div>
+              <div class="build-meta">
+                <div class="progress-track" role="img" aria-label="100% complete">
+                  <span class="progress-fill fill-green" style="inline-size: 100%;"></span>
+                </div>
+                <div class="avatar-stack" aria-hidden="true">
+                  <span class="avatar av-2">P</span>
+                  <span class="avatar av-4">K</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="build-row">
+              <div class="build-title">
+                <span class="status-dot dot-indigo" aria-hidden="true"></span>
+                <span>Kubernetes Cluster &mdash; Optimized</span>
+              </div>
+              <div class="build-meta">
+                <div class="progress-track" role="img" aria-label="94% optimized">
+                  <span class="progress-fill fill-indigo" style="inline-size: 94%;"></span>
+                </div>
+                <div class="avatar-stack" aria-hidden="true">
+                  <span class="avatar av-3">S</span>
+                  <span class="avatar av-1">M</span>
+                  <span class="avatar av-4">V</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Floating Card 4: Cloud & DevOps Stack (Bottom Right — Pure CSS 3D Cube Shuffle) -->
+        <aside class="hero-card card-stack" aria-label="Cloud and DevOps stack">
+          <div class="card-head">
+            <h2>Cloud &amp; DevOps Stack</h2>
+            <p>Full-Stack &amp; Cloud Integrated</p>
+          </div>
+
+          <ul class="stack-tiles">
+            <!-- Cube 1: Frontend & Languages (X-axis) -->
+            <li class="cube-scene">
+              <div class="cube cube-x cube-d1">
+                <div class="cube-face face-front">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="13" fill="#0F172A"/>
+                    <path d="M11.5 21.5V10.8l10.2 13.1" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20.5 10.8v7.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span>Next.js</span>
+                </div>
+                <div class="cube-face face-top">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="2.4" fill="#06B6D4"/>
+                    <ellipse cx="16" cy="16" rx="12" ry="4.8" fill="none" stroke="#06B6D4" stroke-width="1.6"/>
+                    <ellipse cx="16" cy="16" rx="12" ry="4.8" fill="none" stroke="#06B6D4" stroke-width="1.6" transform="rotate(60 16 16)"/>
+                    <ellipse cx="16" cy="16" rx="12" ry="4.8" fill="none" stroke="#06B6D4" stroke-width="1.6" transform="rotate(120 16 16)"/>
+                  </svg>
+                  <span>React</span>
+                </div>
+                <div class="cube-face face-back">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <rect x="4" y="4" width="24" height="24" rx="4" fill="#3178C6"/>
+                    <text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">TS</text>
+                  </svg>
+                  <span>TypeScript</span>
+                </div>
+                <div class="cube-face face-bottom">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <rect x="4" y="4" width="24" height="24" rx="4" fill="#F7DF1E"/>
+                    <text x="17" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0F172A">JS</text>
+                  </svg>
+                  <span>JavaScript</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- Cube 2: Cloud Providers (Y-axis) -->
+            <li class="cube-scene">
+              <div class="cube cube-y cube-d2">
+                <div class="cube-face face-front">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <text x="16" y="15" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1E293B">aws</text>
+                    <path d="M6 20.5c5.5 4 14.5 4 20 0" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M23.5 19l3.2 1.2-1 3.1" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>AWS</span>
+                </div>
+                <div class="cube-face face-right">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <path d="M21.5 12.5A6.5 6.5 0 0 0 9.6 11 5 5 0 0 0 8 20.8h13a4.5 4.5 0 0 0 .5-8.3z" fill="none" stroke="#4285F4" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M12.2 10.2A6.5 6.5 0 0 1 21.5 12.5" fill="none" stroke="#EA4335" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M8 20.8h13" fill="none" stroke="#34A853" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M5.5 15.8A5 5 0 0 1 9.6 11" fill="none" stroke="#FBBC05" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                  <span>GCP</span>
+                </div>
+                <div class="cube-face face-back">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <polygon points="14,5 5,25 11.5,25 17.5,11.5" fill="#0078D4"/>
+                    <polygon points="15.5,12 20,22 12.5,22 10.5,25 27,25 18.5,8.5" fill="#50E6FF"/>
+                  </svg>
+                  <span>Azure</span>
+                </div>
+                <div class="cube-face face-left">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <path d="M22.5 22H9a4.5 4.5 0 0 1-.4-9 6 6 0 0 1 11.5-1.2 4 4 0 0 1 2.4 10.2z" fill="#F38020"/>
+                    <path d="M24.5 17h3.5M25.2 14.5l3-1.2M25.2 19.5l3 1.2" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span>Cloudflare</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- Cube 3: Containers & Orchestration (X-axis) -->
+            <li class="cube-scene">
+              <div class="cube cube-x cube-d3">
+                <div class="cube-face face-front">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="#326CE5"/>
+                    <circle cx="16" cy="16" r="4.5" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <path d="M16 7.5v4M16 20.5v4M8.6 11.8l3.5 2M19.9 18.2l3.5 2M23.4 11.8l-3.5 2M12.1 18.2l-3.5 2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <span>Kubernetes</span>
+                </div>
+                <div class="cube-face face-top">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <path fill="#1D63ED" d="M5 17.5h21.5c-.5 5.2-4.6 8.5-10.5 8.5-6.2 0-11-3.4-11-8.5z"/>
+                    <rect x="8" y="13" width="3.5" height="3.2" rx="0.5" fill="#1D63ED"/>
+                    <rect x="12.5" y="13" width="3.5" height="3.2" rx="0.5" fill="#1D63ED"/>
+                    <rect x="17" y="13" width="3.5" height="3.2" rx="0.5" fill="#1D63ED"/>
+                    <rect x="12.5" y="9" width="3.5" height="3.2" rx="0.5" fill="#1D63ED"/>
+                    <rect x="17" y="9" width="3.5" height="3.2" rx="0.5" fill="#1D63ED"/>
+                    <path d="M26.5 16.5c1.8-.3 2.8-1.4 3-2.7-1.1-.3-2.2.1-2.8.9" fill="#1D63ED"/>
+                  </svg>
+                  <span>Docker</span>
+                </div>
+                <div class="cube-face face-back">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="10.5" fill="none" stroke="#0F1689" stroke-width="2.2"/>
+                    <circle cx="16" cy="16" r="3.2" fill="#0F1689"/>
+                    <path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M25.2 6.8l-3.5 3.5M10.3 21.7l-3.5 3.5" stroke="#0F1689" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span>Helm</span>
+                </div>
+                <div class="cube-face face-bottom">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="#009639"/>
+                    <path d="M11.5 21V11l9 10V11" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Nginx</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- Cube 4: IaC & CI/CD Automation (Y-axis) -->
+            <li class="cube-scene">
+              <div class="cube cube-y cube-d4">
+                <div class="cube-face face-front">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <polygon points="7,5 14,9 14,17 7,13" fill="#7B42BC"/>
+                    <polygon points="15.5,9.8 22.5,13.8 22.5,21.8 15.5,17.8" fill="#7B42BC"/>
+                    <polygon points="15.5,19.4 22.5,23.4 22.5,29 15.5,25" fill="#5C4EE5"/>
+                    <polygon points="24,13.8 30,10.2 30,18.2 24,21.8" fill="#5C4EE5"/>
+                  </svg>
+                  <span>Terraform</span>
+                </div>
+                <div class="cube-face face-right">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="12.5" fill="#1A1918"/>
+                    <path d="M16 8.5l6 14.5-7.6-5.6-2.4 5.6 4-14.5z" fill="#FFFFFF"/>
+                  </svg>
+                  <span>Ansible</span>
+                </div>
+                <div class="cube-face face-back">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="12" fill="#D33833"/>
+                    <circle cx="16" cy="14" r="5.5" fill="#F0D6B7"/>
+                    <path d="M11 22c1.5-2.5 8.5-2.5 10 0" fill="#1E293B"/>
+                    <path d="M13.5 19.5l2.5 2 2.5-2" fill="#D33833"/>
+                  </svg>
+                  <span>Jenkins</span>
+                </div>
+                <div class="cube-face face-left">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="12" fill="#EF7B4D"/>
+                    <circle cx="16" cy="15.5" r="5.5" fill="#FFFFFF"/>
+                    <circle cx="14.2" cy="14.5" r="1" fill="#0F172A"/>
+                    <circle cx="17.8" cy="14.5" r="1" fill="#0F172A"/>
+                    <path d="M14 17.8c1.2 1 2.8 1 4 0" fill="none" stroke="#EF7B4D" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                  <span>ArgoCD</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- Cube 5: Backend Languages & Runtimes (X-axis) -->
+            <li class="cube-scene">
+              <div class="cube cube-x cube-d5">
+                <div class="cube-face face-front">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="#339933"/>
+                    <text x="16" y="19.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">JS</text>
+                  </svg>
+                  <span>Node.js</span>
+                </div>
+                <div class="cube-face face-top">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <path fill="#3776AB" d="M15.8 4c-4.5 0-4.2 2-4.2 2v3h4.3v1H9.8S6 9.5 6 14.5s3.3 4.8 3.3 4.8h2v-2.4s-.1-3.3 3.2-3.3h4.5s3.1.1 3.1-3V6.8S22.6 4 15.8 4z"/>
+                    <path fill="#FFD43B" d="M16.2 28c4.5 0 4.2-2 4.2-2v-3h-4.3v-1h6.1s3.8.5 3.8-4.5-3.3-4.8-3.3-4.8h-2v2.4s.1 3.3-3.2 3.3H13s-3.1-.1-3.1 3v3.8S9.4 28 16.2 28z"/>
+                  </svg>
+                  <span>Python</span>
+                </div>
+                <div class="cube-face face-back">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <rect x="3" y="8" width="26" height="16" rx="8" fill="#00ADD8"/>
+                    <text x="16" y="19.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">GO</text>
+                  </svg>
+                  <span>Go</span>
+                </div>
+                <div class="cube-face face-bottom">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="10.5" fill="none" stroke="#0F172A" stroke-width="2.6" stroke-dasharray="3.2 2.2"/>
+                    <text x="16" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#0F172A">R</text>
+                  </svg>
+                  <span>Rust</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- Cube 6: Git, Databases & OS (Y-axis) -->
+            <li class="cube-scene">
+              <div class="cube cube-y cube-d6">
+                <div class="cube-face face-front">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <path fill="#0F172A" fill-rule="evenodd" d="M16 4C9.4 4 4 9.4 4 16c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 28 16c0-6.6-5.4-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </div>
+                <div class="cube-face face-right">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <ellipse cx="16" cy="9" rx="9" ry="4" fill="#336791"/>
+                    <path d="M7 9v14c0 2.2 4 4 9 4s9-1.8 9-4V9" fill="none" stroke="#336791" stroke-width="2.2"/>
+                    <path d="M7 16c0 2.2 4 4 9 4s9-1.8 9-4" fill="none" stroke="#336791" stroke-width="2"/>
+                  </svg>
+                  <span>PostgreSQL</span>
+                </div>
+                <div class="cube-face face-back">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <polygon points="16,5 27,10.5 16,16 5,10.5" fill="#DC382D"/>
+                    <polygon points="16,16 27,10.5 27,16.5 16,22" fill="#A41E11"/>
+                    <polygon points="16,16 5,10.5 5,16.5 16,22" fill="#C6302B"/>
+                    <path d="M5 21.5l11 5.5 11-5.5" fill="none" stroke="#DC382D" stroke-width="2.2" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Redis</span>
+                </div>
+                <div class="cube-face face-left">
+                  <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">
+                    <rect x="4" y="6" width="24" height="20" rx="4" fill="#1E293B"/>
+                    <path d="M9.5 13.5l3.5 2.8-3.5 2.8M15 19.5h7" fill="none" stroke="#F59E0B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Linux</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <section class="section" id="about" aria-labelledby="about-heading">
-      <div class="wrap">
-        <p class="eyebrow"><span>01</span> About</p>
-        <h2 id="about-heading">Engineering technology that moves ideas forward.</h2>
-        <p class="lede about-lede">At Dittos, we believe great ideas deserve great execution. We work alongside businesses and founders to transform complex challenges into dependable digital solutions.</p>
-        <ol class="principles">
-        <li class="principle build-unit">
-            <span class="principle-num">01</span>
-            <h3>Think beyond the code.</h3>
-            <p>We understand the problem before choosing the technology.</p>
-          </li>
-        <li class="principle build-unit">
-            <span class="principle-num">02</span>
-            <h3>Engineer with purpose.</h3>
-            <p>Every technical decision should serve a real business objective.</p>
-          </li>
-        <li class="principle build-unit">
-            <span class="principle-num">03</span>
-            <h3>Build for what comes next.</h3>
-            <p>We create systems that can evolve alongside your business.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section band" id="services" aria-labelledby="services-heading">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow"><span>02</span> Services</p>
-          <h2 id="services-heading">What we bring to the table.</h2>
-          <p class="lede">From the first line of code to production infrastructure, we bring the engineering capabilities needed to build modern digital products.</p>
-        </header>
-
-        <div class="services">
-          <article class="service build-unit" id="web">
-            <div class="service-top">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
-                  <rect x="4" y="5" width="24" height="18" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
-                  <path d="M4 10.5h24" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-                  <circle cx="13" cy="18" r="1.4" fill="currentColor"></circle>
-                  <circle cx="20" cy="16.5" r="1.4" fill="currentColor"></circle>
-                  <circle cx="18.5" cy="21" r="1.4" fill="currentColor"></circle>
-                  <path d="M13 18 20 16.5M13.4 18.6 18.2 20.6" fill="none" stroke="currentColor" stroke-width="1.2"></path>
-                </svg>
-              </span>
-              <span class="idx">01</span>
-            </div>
-            <h3>Web &amp; product engineering</h3>
-            <p>End-to-end digital product development, from initial concepts to production-ready applications.</p>
-            <ul class="caps">
-              <li>Full-stack web development</li>
-              <li>SaaS platforms</li>
-              <li>Custom web applications</li>
-              <li>Backend APIs</li>
-              <li>Database architecture</li>
-              <li>Third-party integrations</li>
-            </ul>
-          </article>
-
-          <article class="service build-unit" id="desktop">
-            <div class="service-top">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
-                  <rect x="5" y="4" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
-                  <path d="M5 16h22M12 24h8M16 20v4" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-                </svg>
-              </span>
-              <span class="idx">02</span>
-            </div>
-            <h3>Desktop &amp; systems engineering</h3>
-            <p>Powerful, reliable and performant software experiences across desktop platforms.</p>
-            <ul class="caps">
-              <li>Cross-platform desktop applications</li>
-              <li>Rust application development</li>
-              <li>System integrations</li>
-              <li>Performance optimization</li>
-              <li>Internal business tools</li>
-            </ul>
-          </article>
-
-          <article class="service build-unit" id="cloud">
-            <div class="service-top">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
-                  <path d="M11 23h11.2a4.6 4.6 0 0 0 .3-9.2 6.2 6.2 0 0 0-11.8-1.2A4.2 4.2 0 0 0 11 23Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-                  <path d="M12 27h8" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-                </svg>
-              </span>
-              <span class="idx">03</span>
-            </div>
-            <h3>Cloud &amp; DevOps engineering</h3>
-            <p>Reliable cloud infrastructure and streamlined deployment pipelines built for modern applications.</p>
-            <ul class="caps">
-              <li>AWS cloud architecture</li>
-              <li>Docker containerization</li>
-              <li>Kubernetes</li>
-              <li>CI/CD automation</li>
-              <li>Infrastructure management</li>
-              <li>Monitoring and optimization</li>
-            </ul>
-          </article>
-
-          <article class="service build-unit" id="ai">
-            <div class="service-top">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
-                  <circle cx="16" cy="7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-                  <circle cx="7.5" cy="23" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-                  <circle cx="24.5" cy="23" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-                  <path d="M16 9.8 8.4 20.8M16 9.8l7.6 11M9.7 23h12.6" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-                </svg>
-              </span>
-              <span class="idx">04</span>
-            </div>
-            <h3>AI &amp; automation</h3>
-            <p>Practical AI-powered solutions that improve workflows, unlock insights and automate complex tasks.</p>
-            <ul class="caps">
-              <li>Retrieval-augmented generation (RAG)</li>
-              <li>LLM integrations</li>
-              <li>AI-powered applications</li>
-              <li>Document processing</li>
-              <li>Intelligent automation</li>
-              <li>Model inference systems</li>
-            </ul>
-          </article>
-
-          <article class="service build-unit" id="consulting">
-            <div class="service-top">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
-                  <path d="M8 26V7h9.5L24 13.5V26H8Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-                  <path d="M17.5 7v6.5H24M12 16.5h8M12 20.5h6" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-                </svg>
-              </span>
-              <span class="idx">05</span>
-            </div>
-            <h3>Engineering consulting &amp; support</h3>
-            <p>Technical expertise to help businesses improve, modernize and maintain their software systems.</p>
-            <ul class="caps">
-              <li>Software architecture</li>
-              <li>Backend modernization</li>
-              <li>Technical audits</li>
-              <li>Codebase optimization</li>
-              <li>Ongoing maintenance</li>
-            </ul>
-          </article>
+    <!-- Services Section -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill">Services</span>
+          <h2 id="services-heading">Everything required to take products from concept to production.</h2>
+          <p class="section-lead">
+            We combine full-stack product engineering, systems reliability, and cloud automation under one roof so nothing gets lost between design, code, and deployment.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="stack" aria-labelledby="stack-heading">
-      <div class="wrap">
-        <p class="eyebrow"><span>03</span> Stack</p>
-        <h2 id="stack-heading">Built with the right tools for the right problems.</h2>
-        <p class="lede stack-lede">Tools follow the work. We choose languages, frameworks and infrastructure for performance, maintainability and what your team needs to own after launch — not to force one stack onto every project.</p>
-
-        <div class="stack-grid">
-          <div class="stack-group build-unit">
-            <h3>Languages</h3>
-            <ul>
-              <li>Rust</li>
-              <li>JavaScript</li>
+        <div class="services-grid">
+          <article class="feature-card">
+            <div class="card-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2"/>
+                <path d="M8 21h8M12 18v3"/>
+              </svg>
+            </div>
+            <h3>Web &amp; Product Engineering</h3>
+            <p>Bespoke web applications, SaaS platforms, and high-throughput APIs engineered for speed and clarity.</p>
+            <ul class="tag-list">
+              <li>Next.js &amp; React</li>
               <li>TypeScript</li>
+              <li>Node.js &amp; Axum</li>
+              <li>PostgreSQL</li>
             </ul>
-          </div>
-          <div class="stack-group build-unit">
-            <h3>Web</h3>
-            <ul>
-              <li>React</li>
-              <li>Next.js</li>
-              <li>Node.js</li>
-              <li>Axum</li>
-              <li>Express</li>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-icon icon-indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </div>
+            <h3>DevOps &amp; Cloud Infrastructure</h3>
+            <p>Automated, resilient cloud platforms built with infrastructure-as-code, containers, and zero-downtime CI/CD.</p>
+            <ul class="tag-list">
+              <li>AWS &amp; GCP</li>
+              <li>Kubernetes</li>
+              <li>Terraform</li>
+              <li>Docker</li>
             </ul>
-          </div>
-          <div class="stack-group build-unit">
-            <h3>Desktop</h3>
-            <ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <h3>AI &amp; Workflow Automation</h3>
+            <p>Practical LLM integrations, RAG search pipelines, and document automation tailored to real business workflows.</p>
+            <ul class="tag-list">
+              <li>RAG Systems</li>
+              <li>pgvector &amp; Weaviate</li>
+              <li>ONNX Runtime</li>
+              <li>Agents</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/>
+              </svg>
+            </div>
+            <h3>Desktop &amp; Systems Software</h3>
+            <p>Fast, memory-safe native and cross-platform desktop applications built for demanding internal and customer tools.</p>
+            <ul class="tag-list">
+              <li>Rust</li>
               <li>Tauri</li>
               <li>GPUI</li>
-            </ul>
-          </div>
-          <div class="stack-group build-unit">
-            <h3>Infrastructure</h3>
-            <ul>
-              <li>AWS</li>
-              <li>GCP</li>
-              <li>Docker</li>
-              <li>Kubernetes</li>
-            </ul>
-          </div>
-          <div class="stack-group build-unit">
-            <h3>Databases</h3>
-            <ul>
-              <li>PostgreSQL</li>
               <li>SQLite</li>
-              <li>pgvector</li>
-              <li>Redis</li>
-              <li>Valkey</li>
-              <li>MongoDB</li>
-              <li>Weaviate</li>
             </ul>
-          </div>
-          <div class="stack-group build-unit">
-            <h3>AI</h3>
-            <ul>
-              <li>Retrieval-augmented generation (RAG)</li>
-              <li>LLM integrations</li>
-              <li>ONNX Runtime</li>
-              <li>AI inference</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <section class="section why" id="why" aria-labelledby="why-heading">
-      <div class="wrap">
-        <p class="eyebrow"><span>04</span> Approach</p>
-        <h2 id="why-heading">More than development. A genuine engineering partner.</h2>
-        <div class="why-grid">
-          <article class="why-item build-unit">
-            <span class="why-num">01</span>
-            <h3>Engineering-first mindset.</h3>
-            <p>We focus on building dependable solutions, not simply delivering code.</p>
+          <article class="feature-card">
+            <div class="card-icon icon-sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Security, Audits &amp; Scaling</h3>
+            <p>Deep architecture reviews, database optimization, observability, and bottleneck elimination for growing teams.</p>
+            <ul class="tag-list">
+              <li>Code Audits</li>
+              <li>Load Testing</li>
+              <li>SOC2 Readiness</li>
+              <li>SRE</li>
+            </ul>
           </article>
-          <article class="why-item build-unit">
-            <span class="why-num">02</span>
-            <h3>End-to-end execution.</h3>
-            <p>From architecture and development to deployment and ongoing support.</p>
-          </article>
-          <article class="why-item build-unit">
-            <span class="why-num">03</span>
-            <h3>Practical technology choices.</h3>
-            <p>We select tools based on performance, maintainability and business requirements.</p>
-          </article>
-          <article class="why-item build-unit">
-            <span class="why-num">04</span>
-            <h3>Built for collaboration.</h3>
-            <p>We work closely with clients, communicate clearly and maintain transparency throughout the development process.</p>
+
+          <article class="feature-card">
+            <div class="card-icon icon-slate" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+            </div>
+            <h3>MVP Launch &amp; Advisory</h3>
+            <p>From technical scoping to launch day, we partner directly with founders to ship clean, maintainable v1 products.</p>
+            <ul class="tag-list">
+              <li>Architecture</li>
+              <li>Rapid Delivery</li>
+              <li>Team Handoff</li>
+              <li>Support</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section band" id="process" aria-labelledby="process-heading">
-      <div class="wrap">
-        <p class="eyebrow"><span>05</span> Process</p>
-        <h2 id="process-heading">From idea to execution.</h2>
-        <ol class="timeline">
-          <li class="build-unit">
-            <div class="step-index">01</div>
-            <div class="step-body">
-              <h3>Discover</h3>
-              <p>Understand your goals, requirements, users and challenges.</p>
+    <!-- DevOps & Cloud Deep Dive -->
+    <section class="section section-tinted" id="devops" aria-labelledby="devops-heading">
+      <div class="container split-layout">
+        <div class="split-copy">
+          <span class="pill">DevOps &amp; Cloud</span>
+          <h2 id="devops-heading">Infrastructure that deploys cleanly and scales on autopilot.</h2>
+          <p class="section-lead">
+            Great software stalls without reliable infrastructure. We codify every environment with Terraform, containerize workloads cleanly, and wire CI/CD pipelines so every push to <code>main</code> ships predictably.
+          </p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Reproducible Infrastructure as Code</strong>
+                <p>Modular Terraform configurations across AWS and GCP with isolated staging and production environments.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Zero-Downtime Kubernetes &amp; Docker</strong>
+                <p>Health-checked rolling updates, horizontal pod autoscaling, and hardened container images.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Observability &amp; Cost Control</strong>
+                <p>Structured metrics, alerting, and right-sized compute so reliability never bloats your cloud bill.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pipeline-card" aria-label="Automated deployment pipeline">
+          <div class="pipeline-head">
+            <span class="pipeline-title">Production Release Pipeline</span>
+            <span class="status-badge">Healthy &bull; 99.99% Uptime</span>
+          </div>
+
+          <ol class="pipeline-steps">
+            <li class="pipeline-step">
+              <span class="step-dot step-done" aria-hidden="true"></span>
+              <div class="step-info">
+                <strong>01. Git Push &amp; Automated Checks</strong>
+                <span>Type checks, security lint, and integration suite</span>
+              </div>
+              <span class="step-status">Passed</span>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-dot step-done" aria-hidden="true"></span>
+              <div class="step-info">
+                <strong>02. Multi-Stage Docker Build</strong>
+                <span>Signed container image pushed to registry</span>
+              </div>
+              <span class="step-status">42s</span>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-dot step-done" aria-hidden="true"></span>
+              <div class="step-info">
+                <strong>03. Terraform Plan &amp; Apply</strong>
+                <span>VPC, RDS, and IAM policies verified in sync</span>
+              </div>
+              <span class="step-status">Synced</span>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-dot step-live" aria-hidden="true"></span>
+              <div class="step-info">
+                <strong>04. Kubernetes Rolling Rollout</strong>
+                <span>Canary traffic shift &amp; live telemetry green</span>
+              </div>
+              <span class="step-status status-green">Deployed</span>
+            </li>
+          </ol>
+
+          <div class="pipeline-stack-strip">
+            <span>Next.js</span>
+            <span>React</span>
+            <span>TypeScript</span>
+            <span>Node.js</span>
+            <span>Python</span>
+            <span>Go</span>
+            <span>Rust</span>
+            <span>AWS</span>
+            <span>GCP</span>
+            <span>Azure</span>
+            <span>Cloudflare</span>
+            <span>Kubernetes</span>
+            <span>Docker</span>
+            <span>Helm</span>
+            <span>Nginx</span>
+            <span>Terraform</span>
+            <span>Ansible</span>
+            <span>Jenkins</span>
+            <span>ArgoCD</span>
+            <span>GitHub Actions</span>
+            <span>PostgreSQL</span>
+            <span>Redis</span>
+            <span>Linux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill">Projects</span>
+          <h2 id="projects-heading">Recent builds shipped to production.</h2>
+          <p class="section-lead">
+            A snapshot of platforms, cloud migrations, and high-availability clusters delivered by our engineering team.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-badge badge-blue">100% Deployed</span>
+              <span class="project-domain">Fintech</span>
             </div>
+            <h3>Fintech Web Platform &amp; Ledger</h3>
+            <p>Full-stack customer portal, real-time settlement workflows, and automated compliance reporting engineered with sub-100ms p95 API latency.</p>
+            <dl class="project-metrics">
+              <div>
+                <dt>Latency</dt>
+                <dd>&lt; 85ms p95</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>Next.js &bull; PostgreSQL</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-badge badge-green">Complete</span>
+              <span class="project-domain">Cloud &amp; IaC</span>
+            </div>
+            <h3>Multi-Region AWS Infrastructure</h3>
+            <p>Migrated legacy single-server workloads to modular Terraform-managed AWS architecture with automated backups, WAF hardening, and CI/CD.</p>
+            <dl class="project-metrics">
+              <div>
+                <dt>Cloud Spend</dt>
+                <dd>-38% monthly</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>AWS &bull; Terraform</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-badge badge-indigo">Optimized</span>
+              <span class="project-domain">Kubernetes &amp; AI</span>
+            </div>
+            <h3>Autoscaling Kubernetes Cluster</h3>
+            <p>Production EKS cluster running containerized microservices and AI inference workers with zero-downtime canary deployments and Redis caching.</p>
+            <dl class="project-metrics">
+              <div>
+                <dt>Deployments</dt>
+                <dd>40+ / week</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>K8s &bull; Docker &bull; Rust</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section section-tinted" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill">Process</span>
+          <h2 id="process-heading">From first message to live production, zero friction.</h2>
+          <p class="section-lead">
+            Direct collaboration with the engineers writing your code and configuring your infrastructure.
+          </p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="process-num">01</span>
+            <h3>Discover &amp; Align</h3>
+            <p>We unpack your product goals, constraints, and timeline in a focused consultation call.</p>
           </li>
-          <li class="build-unit">
-            <div class="step-index">02</div>
-            <div class="step-body">
-              <h3>Define</h3>
-              <p>Establish scope, architecture, technical direction and milestones.</p>
-            </div>
+          <li class="process-step">
+            <span class="process-num">02</span>
+            <h3>Architect &amp; Scope</h3>
+            <p>Clear system architecture, technology selection, and milestone breakdown before writing code.</p>
           </li>
-          <li class="build-unit">
-            <div class="step-index">03</div>
-            <div class="step-body">
-              <h3>Engineer</h3>
-              <p>Design, develop, test and refine the solution.</p>
-            </div>
+          <li class="process-step">
+            <span class="process-num">03</span>
+            <h3>Build &amp; Automate</h3>
+            <p>Weekly shipping sprints with live preview environments, clean code, and automated tests.</p>
           </li>
-          <li class="build-unit">
-            <div class="step-index">04</div>
-            <div class="step-body">
-              <h3>Deploy</h3>
-              <p>Launch the product with production-ready infrastructure.</p>
-            </div>
-          </li>
-          <li class="build-unit">
-            <div class="step-index">05</div>
-            <div class="step-body">
-              <h3>Evolve</h3>
-              <p>Maintain, optimize and improve the solution as your business grows.</p>
-            </div>
+          <li class="process-step">
+            <span class="process-num">04</span>
+            <h3>Deploy &amp; Scale</h3>
+            <p>Production rollout with monitoring, documentation, and ongoing support as your user base grows.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="section invite" id="start" aria-labelledby="invite-heading">
-      <div class="wrap">
-        <div class="invite-panel build-unit">
-          <span class="bracket bracket-tl" aria-hidden="true"></span>
-          <span class="bracket bracket-tr" aria-hidden="true"></span>
-          <span class="bracket bracket-bl" aria-hidden="true"></span>
-          <span class="bracket bracket-br" aria-hidden="true"></span>
-          <p class="eyebrow"><span>06</span> Next</p>
-          <h2 id="invite-heading">Have an idea worth building?</h2>
-          <p class="lede">Let's turn your vision into something real. Tell us what you're working on and let's figure out how to make it happen.</p>
-          <a class="btn btn-primary" href="#contact">Let's build something <span class="arrow" aria-hidden="true">↗</span></a>
+    <!-- Pricing Section -->
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill">Pricing</span>
+          <h2 id="pricing-heading">Flexible engagement models built for clarity.</h2>
+          <p class="section-lead">
+            Choose a fixed-scope sprint to launch fast or a dedicated engineering pod to ship continuously.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <p class="price-tier">Launch Sprint</p>
+            <h3>Fixed-Scope Build</h3>
+            <p class="price-desc">Best for MVPs, DevOps &amp; CI/CD setup, or targeted architecture audits with defined deliverables.</p>
+            <ul class="price-features">
+              <li>2&ndash;4 week delivery window</li>
+              <li>Full-stack web or cloud setup</li>
+              <li>Automated GitHub Actions CI/CD</li>
+              <li>Complete source &amp; docs handoff</li>
+            </ul>
+            <a class="btn btn-outline" href="#contact">Request sprint quote</a>
+          </article>
+
+          <article class="price-card price-featured">
+            <div class="featured-header">
+              <p class="price-tier">Dedicated Pod</p>
+              <span class="popular-badge">Most Popular</span>
+            </div>
+            <h3>End-to-End Product Team</h3>
+            <p class="price-desc">Continuous full-stack product engineering and DevOps execution embedded directly alongside your founders.</p>
+            <ul class="price-features">
+              <li>Senior full-stack &amp; cloud engineers</li>
+              <li>Weekly production releases</li>
+              <li>Direct Slack / Gmail / async access</li>
+              <li>Infrastructure monitoring &amp; scaling</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Let's talk with us</a>
+          </article>
+
+          <article class="price-card">
+            <p class="price-tier">Enterprise &amp; SRE</p>
+            <h3>Custom Scale Partner</h3>
+            <p class="price-desc">Tailored engineering for multi-region Kubernetes, Rust systems, AI pipelines, and ongoing reliability.</p>
+            <ul class="price-features">
+              <li>Custom SLA &amp; response windows</li>
+              <li>Terraform &amp; multi-cloud governance</li>
+              <li>Security &amp; performance optimization</li>
+              <li>Dedicated technical lead</li>
+            </ul>
+            <a class="btn btn-outline" href="#contact">Schedule a call</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-heading">
-      <div class="wrap contact-grid">
-        <div class="contact-copy">
-          <p class="eyebrow"><span>07</span> Contact</p>
-          <h2 id="contact-heading">Let's start a conversation.</h2>
-          <p class="lede">Whether you're launching something new, improving an existing system or exploring a technical challenge, we'd love to hear about it.</p>
-          <address class="contact-meta">
-            <a class="contact-email" href="mailto:hello@YOURDOMAIN.com">hello@YOURDOMAIN.com</a>
-            <p>India | Working Worldwide.</p>
-          </address>
+    <!-- Contact Section -->
+    <section class="section section-tinted" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <span class="pill">Let's talk with us</span>
+          <h2 id="contact-heading">Ready to build and ship? Reach out directly.</h2>
+          <p class="section-lead">
+            Pick your favorite channel for a quick message, or send your project brief using the form. We reply fast and keep every conversation practical.
+          </p>
+
+          <!-- TODO: Replace the Gmail, LinkedIn, and X URLs below with Dittos' official profile links -->
+          <div class="contact-channels">
+            <a
+              class="channel-card"
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@dittos.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="28" height="28">
+                  <path fill="#4285F4" d="M6 14.5V36c0 1.65 1.35 3 3 3h5V23.2L6 17.2v-2.7z"/>
+                  <path fill="#34A853" d="M42 14.5V36c0 1.65-1.35 3-3 3h-5V23.2l8-6v-2.7z"/>
+                  <path fill="#FBBC05" d="M34 23.2V11.8L24 19.3l-10-7.5v11.4l10 7.5 10-7.5z"/>
+                  <path fill="#EA4335" d="M6 14.5v2.7l8 6V11.8L9.6 8.5C7.5 6.9 6 8.4 6 11v3.5z"/>
+                  <path fill="#C5221F" d="M42 14.5v2.7l-8 6V11.8l4.4-3.3c2.1-1.6 3.6-.1 3.6 2.5v3.5z"/>
+                </svg>
+              </span>
+              <span class="channel-text">
+                <strong>Gmail</strong>
+                <span>Send a direct email</span>
+              </span>
+              <span class="channel-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <a
+              class="channel-card"
+              href="https://www.linkedin.com/company/dittos/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="28" height="28">
+                  <rect x="6" y="6" width="36" height="36" rx="7" fill="#0A66C2"/>
+                  <circle cx="16.5" cy="17" r="2.6" fill="#FFFFFF"/>
+                  <rect x="14.2" y="21.5" width="4.6" height="14.5" rx="1" fill="#FFFFFF"/>
+                  <path fill="#FFFFFF" d="M22.5 21.5H27v2c.8-1.4 2.4-2.4 4.6-2.4 4.1 0 5.9 2.6 5.9 6.6V36h-4.6v-7.4c0-2.1-.8-3.4-2.6-3.4-1.8 0-3 1.2-3 3.4V36h-4.8V21.5z"/>
+                </svg>
+              </span>
+              <span class="channel-text">
+                <strong>LinkedIn</strong>
+                <span>Connect with our studio</span>
+              </span>
+              <span class="channel-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <a
+              class="channel-card"
+              href="https://x.com/dittos"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="26" height="26">
+                  <path fill="#0F172A" d="M35.9 9h5.3L29.6 22.3 43.2 40H32.5l-8.4-11-9.6 11H9.2l12.4-14.2L8.6 9h11l7.6 10L35.9 9zm-1.9 27.8h2.9L18.1 12.1H15l19 24.7z"/>
+                </svg>
+              </span>
+              <span class="channel-text">
+                <strong>X (Twitter)</strong>
+                <span>DM or follow updates</span>
+              </span>
+              <span class="channel-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
         </div>
 
-        <!-- Point action at a backend route when one exists. This static page does not process submissions. -->
-        <form class="form" action="/api/contact" method="post" autocomplete="on">
+        <form class="contact-form" action="mailto:hello@dittos.dev" method="post" enctype="text/plain" autocomplete="on">
           <div class="form-row">
             <div class="field">
-              <label for="name">Name <span class="req">(required)</span></label>
-              <input id="name" name="name" type="text" autocomplete="name" required>
+              <label for="contact-name">Your name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required>
             </div>
             <div class="field">
-              <label for="email">Work email <span class="req">(required)</span></label>
-              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              <label for="contact-email">Work email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="alex@company.com" required>
             </div>
           </div>
+
           <div class="form-row">
             <div class="field">
-              <label for="company">Company <span class="opt">(optional)</span></label>
-              <input id="company" name="company" type="text" autocomplete="organization">
+              <label for="contact-service">What are we building?</label>
+              <select id="contact-service" name="service" required>
+                <option value="" selected disabled>Select a focus area</option>
+                <option value="web">Web &amp; Product Engineering</option>
+                <option value="devops">DevOps &amp; Cloud Infrastructure</option>
+                <option value="ai">AI &amp; Workflow Automation</option>
+                <option value="systems">Desktop &amp; Systems Software</option>
+                <option value="audit">Architecture Audit / Consulting</option>
+              </select>
             </div>
             <div class="field">
-              <label for="project-type">Project type <span class="req">(required)</span></label>
-              <select id="project-type" name="project_type" required>
-                <option value="" selected disabled>Select a project type</option>
-                <option>Web &amp; product engineering</option>
-                <option>Desktop &amp; systems engineering</option>
-                <option>Cloud &amp; DevOps engineering</option>
-                <option>AI &amp; automation</option>
-                <option>Engineering consulting &amp; support</option>
-                <option>Not sure yet</option>
+              <label for="contact-timeline">Target timeline</label>
+              <select id="contact-timeline" name="timeline">
+                <option value="asap">Immediately</option>
+                <option value="month">Within 1 month</option>
+                <option value="quarter">This quarter</option>
+                <option value="exploring">Just exploring</option>
               </select>
             </div>
           </div>
+
           <div class="field">
-            <label for="budget">Estimated budget <span class="opt">(optional)</span></label>
-            <input id="budget" name="budget" type="text" autocomplete="off" placeholder="A range, if you have one">
+            <label for="contact-brief">Project brief</label>
+            <textarea id="contact-brief" name="brief" rows="4" placeholder="Tell us about your product, stack, or deployment goals..." required></textarea>
           </div>
-          <div class="field">
-            <label for="details">Project description <span class="req">(required)</span></label>
-            <textarea id="details" name="message" rows="6" required placeholder="What are you building, and what does success look like?"></textarea>
-          </div>
-          <p class="form-note">This form is marked up for a future backend and does not send messages from this static page. Until it is connected, email <a href="mailto:hello@YOURDOMAIN.com">hello@YOURDOMAIN.com</a>.</p>
-          <button class="btn btn-primary" type="submit">Send message</button>
+
+          <button class="btn btn-primary btn-lg form-submit" type="submit">Send message</button>
+          <p class="form-footnote">Prefer a direct chat? Click Gmail, LinkedIn, or X on the left for immediate access.</p>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="#top" aria-label="DITTOS, home">
-            <span class="brand-mark" aria-hidden="true"></span>
-            <span class="brand-name">DITTOS</span>
+          <a class="brand" href="#top" aria-label="dittos home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <circle cx="6.5" cy="6.5" r="3.4" fill="#1D6FF2"/>
+                <circle cx="17.5" cy="6.5" r="3.4" fill="#60A5FA"/>
+                <circle cx="6.5" cy="17.5" r="3.4" fill="#60A5FA"/>
+                <circle cx="17.5" cy="17.5" r="3.4" fill="#1D6FF2"/>
+              </svg>
+            </span>
+            <span class="brand-name">dittos</span>
           </a>
-          <p class="tagline">Your idea. Our execution.</p>
-          <p>Dittos is an independent software engineering studio. We help teams design, build and run reliable digital products — from application code to the systems around it.</p>
+          <p class="footer-tagline">Build, deploy, and scale &mdash; exactly as envisioned.</p>
+          <p class="footer-desc">End-to-end web development, DevOps engineering, and cloud infrastructure for teams shipping ambitious software.</p>
         </div>
-        <nav aria-label="Footer">
-          <p class="footer-label">Navigate</p>
-          <ul>
-            <li><a href="#top">Home</a></li>
-            <li><a href="#about">About</a></li>
+
+        <nav aria-label="Footer navigation">
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
             <li><a href="#services">Services</a></li>
+            <li><a href="#devops">DevOps &amp; Cloud</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#process">Process</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#pricing">Pricing</a></li>
           </ul>
         </nav>
-        <nav aria-label="Services">
-          <p class="footer-label">Services</p>
-          <ul>
-            <li><a href="#web">Web &amp; product engineering</a></li>
-            <li><a href="#desktop">Desktop &amp; systems</a></li>
-            <li><a href="#cloud">Cloud &amp; DevOps</a></li>
-            <li><a href="#ai">AI &amp; automation</a></li>
-            <li><a href="#consulting">Consulting &amp; support</a></li>
-          </ul>
-        </nav>
+
         <div>
-          <p class="footer-label">Contact</p>
-          <ul class="footer-contact">
-            <li><a href="mailto:hello@YOURDOMAIN.com">hello@YOURDOMAIN.com</a></li>
-            <li>India | Working Worldwide.</li>
+          <p class="footer-heading">Official Profiles</p>
+          <!-- TODO: Replace the Gmail, LinkedIn, and X URLs below with Dittos' official profile links -->
+          <ul class="footer-links">
+            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@dittos.dev" target="_blank" rel="noopener noreferrer">Gmail</a></li>
+            <li><a href="https://www.linkedin.com/company/dittos/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://x.com/dittos" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
           </ul>
         </div>
       </div>
 
-      <p class="footer-statement">Engineered with purpose. Built for what's next.</p>
-
       <div class="footer-bottom">
-        <p>© 2026 DITTOS</p>
-        <p>Software engineering · India &amp; worldwide</p>
+        <p>&copy; 2026 dittos. All rights reserved.</p>
+        <p>India &bull; Working Worldwide</p>
       </div>
     </div>
   </footer>
-  <script src="swarm-rebuild.js" defer></script>
 </body>
 </html>
