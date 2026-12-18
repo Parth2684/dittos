@@ -588,7 +588,7 @@
     font-weight: 600;
   }
 
-  /* Card 2: Folder Contact Card (Gmail, LinkedIn, X) */
+  /* Card 2: Folder Contact Card (Gmail) */
   .card-connect {
     max-inline-size: 276px;
     margin-inline: auto;
@@ -641,7 +641,7 @@
 
   .social-tiles {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 0.65rem;
     margin-block-end: 0.75rem;
   }
